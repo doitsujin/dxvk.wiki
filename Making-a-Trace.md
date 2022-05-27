@@ -40,6 +40,8 @@ The file should have the size of at least a few hundred megabytes (or at least o
 If the size is way less than that (like a few bytes or kilobytes) and/or the game crashed during the tracing process, then it means it's is not really traceable, at least on Linux. Make sure you mention this.
 * Compress the .trace file (preferably in a common file format, something like `.tar.xz`) and share it using a *common* file sharing service like Google Drive or Mega. **Don't** use Firefox Send and other temporary file sharing services, as the link to the file may expire before the person it was made for can download it.
 
+Once you've successfully created an apitrace, you can delete the apitrace dll files from the game folder and set the dll overrides back to `n,b`.
+
 ## On Windows
 If you have access to Windows, it's best that you perform the tracing on it rather than on Linux.
 * Check whether the game is 64-bit or 32-bit. 
