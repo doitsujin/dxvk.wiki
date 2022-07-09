@@ -1,19 +1,21 @@
-The general recommendation to avoid issues is to **keep your drivers up to date** as much as possible, regardless or vendor, in order to reduce the risk of running into driver bugs.
+This document describes driver requirements and recommendations based on [current development code](https://github.com/doitsujin/dxvk/tree/master). The general recommendation to avoid issues is to **keep your drivers up to date** as much as possible, regardless or vendor, in order to reduce the risk of running into driver bugs.
 
 ## AMD drivers
-**RADV**: Preferred and our primary development target, generally provides the best compatibility and performance. Version **21.2** or later recommended.
+**RADV**: Preferred and our primary development target, generally provides the best compatibility and performance. Version **22.0** or later required.
 
 **AMDVLK**: We do not regularly test this driver. Compatbility is good, but performance may be low in some games and shader compile stutter is extreme.
 
 **AMD Proprietary**: We do not regularly test this driver. Compatibility is mediocre, but in some games this driver *may* provide the best performance on certain GPU architectures.
 
 ## Nvidia drivers
-Driver version **495.46** or later recommended. Compatibility is very good, but performance is unlikely to be competitive with Windows D3D11 drivers.
+Driver version **510.47.03** or later required. Compatibility is very good, but performance is unlikely to be competitive with Windows D3D11 drivers.
 
-GPUs that no longer enjoy active driver support and are limited to 470 drivers *may* work, but we cannot provide support for issues specific to these drivers.
+For the best experience with support for `VK_EXT_graphics_pipeline_library` and related extensions, the Vulkan developer driver version **515.49.06** is recommended.
+
+On GPUs that no longer enjoy active driver support and are limited to 470 drivers, DXVK 1.10.x **may** work, but we cannot provide support for issues specific to these drivers.
 
 ## Intel drivers
-**ANV**: Generally capable of running DXVK, but may have issues. Always keep up to date.
+**ANV**: Generally capable of running DXVK, but may have issues. Always keep up to date. Version **22.0** or later required.
 
 **Windows**: Don't even try.
 
