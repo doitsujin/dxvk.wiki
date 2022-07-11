@@ -10,7 +10,7 @@ This document describes driver requirements and recommendations based on [curren
 ## Nvidia drivers
 Driver version **510.47.03** or later required. Compatibility is very good, but performance is unlikely to be competitive with Windows D3D11 drivers.
 
-For the best experience with support for `VK_EXT_graphics_pipeline_library` and related extensions, the Vulkan developer driver version **515.49.06** is recommended.
+For the best experience with support for `VK_EXT_graphics_pipeline_library` and related extensions, the latest Vulkan developer driver, currently version **515.49.06**, is recommended.
 
 On GPUs that no longer enjoy active driver support and are limited to 470 drivers, DXVK 1.10.x **may** work, but we cannot provide support for issues specific to these drivers.
 
