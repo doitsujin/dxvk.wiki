@@ -12,7 +12,7 @@ Driver version **510.47.03** or later required. Compatibility is very good, but 
 
 For the best experience with support for `VK_EXT_graphics_pipeline_library` and related extensions, the latest Vulkan developer driver, currently version **515.49.06**, is recommended.
 
-On GPUs that no longer enjoy active driver support and are limited to 470 drivers, DXVK 1.10.x **may** work, but we cannot provide support for issues specific to these drivers.
+On GPUs that no longer enjoy active driver support and are limited to 470 drivers, DXVK 1.10.2 **may** work, but we cannot provide support for issues specific to these drivers.
 
 ## Intel drivers
 **ANV**: Generally capable of running DXVK, but may have issues. Always keep up to date. Version **22.0** or later required.
