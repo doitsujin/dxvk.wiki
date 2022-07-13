@@ -1,4 +1,4 @@
-This document describes driver requirements and recommendations based on [current development code](https://github.com/doitsujin/dxvk/tree/master). The general recommendation to avoid issues is to **keep your drivers up to date** as much as possible, regardless or vendor, in order to reduce the risk of running into driver bugs.
+This document describes driver requirements and recommendations based on [current development code](https://github.com/doitsujin/dxvk/tree/master). The general recommendation to avoid issues is to **keep your drivers up to date** as much as possible, regardless of vendor, in order to reduce the risk of running into driver bugs.
 
 ## AMD drivers
 **RADV**: Preferred and our primary development target, generally provides the best compatibility and performance. Version **22.0** or later required.
