@@ -3,9 +3,9 @@ This document describes driver requirements and recommendations based on [curren
 ## AMD drivers
 **RADV**: Preferred and our primary development target, generally provides the best compatibility and performance. Version **22.0** or later required.
 
-**AMDVLK**: We do not regularly test this driver. Compatbility is good, but performance may be low in some games and shader compile stutter is extreme.
+**AMDVLK**: We do not regularly test this driver. Compatbility is good, but performance may be low in some games and shader compile stutter is extreme. Only supports RX 400 series and newer GPUs.
 
-**AMD Proprietary**: We do not regularly test this driver. Compatibility is mediocre, but in some games this driver *may* provide the best performance on certain GPU architectures.
+**AMD Proprietary**: We do not regularly test this driver. Compatibility is mediocre, but in some games this driver *may* provide the best performance on certain GPU architectures. Only supports RX 400 series and newer GPUs.
 
 ## Nvidia drivers
 Driver version **510.47.03** or later required. Compatibility is very good, but performance is unlikely to be competitive with Windows D3D11 drivers.
