@@ -2,12 +2,14 @@
 
 Current DXVK development code requires a **Vulkan 1.3** capable driver, as well as **Wine 7.1** or newer for winevulkan support.
 
+In general, please try to keep your graphics drivers up to date as possible. The table below lists the minimum required versions to run DXVK, as well as versions that provide additional feature support or performance in the **recommended** column. 
+
 The following Linux drivers are supported:
 
 | Driver      | Required version | Recommended version |
 |-------------|------------------|---------------------|
 | AMD (RADV)  | 22.0             | **22.0**            |
-| Nvidia      | 510.47.03        | **515.49.06**       |
+| Nvidia      | 510.47.03        | **515.49.06** (beta)|
 | Intel (ANV) | 22.0             | **22.0**            |
 
 **Note:** Nvidia's Kepler architecture (most GTX 600 / 700 series) is no longer supported. Please use DXVK 1.10.2 in combination with these cards.
