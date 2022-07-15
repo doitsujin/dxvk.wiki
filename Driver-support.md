@@ -1,23 +1,47 @@
-This document describes driver requirements and recommendations based on [current development code](https://github.com/doitsujin/dxvk/tree/master). The general recommendation to avoid issues is to **keep your drivers up to date** as much as possible, regardless of vendor, in order to reduce the risk of running into driver bugs.
+## DXVK (next release)
 
-## AMD drivers
-**RADV**: Preferred and our primary development target, generally provides the best compatibility and performance. Version **22.0** or later required.
+Current DXVK development code requires a **Vulkan 1.3** capable driver, as well as **Wine 7.1** or newer for winevulkan support.
 
-**AMDVLK**: We do not regularly test this driver. Compatbility is good, but performance may be low in some games and shader compile stutter is extreme. Only supports RX 400 series and newer GPUs.
+The following Linux drivers are supported:
 
-**AMD Proprietary**: We do not regularly test this driver. Compatibility is mediocre, but in some games this driver *may* provide the best performance on certain GPU architectures. Only supports RX 400 series and newer GPUs.
+| Driver      | Required version | Recommended version |
+|-------------|------------------|---------------------|
+| AMD (RADV)  | 22.0             | **22.0**            |
+| Nvidia      | 510.47.03        | **515.49.06**       |
+| Intel (ANV) | 22.0             | **22.0**            |
 
-## Nvidia drivers
-Driver version **510.47.03** or later required. Compatibility is very good, but performance is unlikely to be competitive with Windows D3D11 drivers.
+**Note:** Nvidia's Kepler architecture (most GTX 600 / 700 series) is no longer supported. Please use DXVK 1.10.2 in combination with these cards.
 
-For the best experience with support for `VK_EXT_graphics_pipeline_library` and related extensions, the latest Vulkan developer driver, currently version **515.49.06**, is recommended.
+### Required Vulkan extensions
+The following extensions are required for correct operation. All drivers listed in the table above support these features.
+- ```VK_EXT_custom_border_color```: Some games may not render correctly without this extension.
+- ```VK_EXT_depth_clip_enable```: Some games may not render correctly without this extension.
+- ```VK_EXT_robustness2```: DXVK will not run without this extension.
+- ```VK_EXT_transform_feedback```: Required for D3D10 and D3D11 support.
+- ```VK_EXT_vertex_attribute_divisor```: Some games may not render correctly without this extension.
 
-On GPUs that no longer enjoy active driver support and are limited to 470 drivers, DXVK 1.10.2 **may** work, but we cannot provide support for issues specific to these drivers.
+### Optional Vulkan extensions
+The following extensions are not required, but can lead to a better gameplay experience.
+- ```VK_EXT_graphics_pipeline_library```: Used to reduce shader compilation stutter.
+  - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
+- ```VK_EXT_shader_module_identifier```: Further improvements when graphics pipeline libraries are supported.
 
-## Intel drivers
-**ANV**: Generally capable of running DXVK, but may have issues. Always keep up to date. Version **22.0** or later required.
+**Note:** `VK_EXT_graphics_pipeline_library` is currently only supported by Nvidia's Vulkan developer beta driver.
 
-**Windows**: Don't even try.
+### Other drivers
+While not directly supported, the following drivers may work:
+- **AMDVLK**: Generally good compatibility, but shader compilation is extremely slow on this driver. RX 400 series or newer GPU required.
+- **AMDGPU-PRO**: Mediocre compatibility, but performance may be better than on other drivers in specific games on some GPUs. RX 400 series or newer GPU required.
+
+## DXVK 1.10.2
+
+Legacy versions of DXVK require a **Vulkan 1.1** capable driver.
+
+| Driver      | Required version | Recommended version |
+|-------------|------------------|---------------------|
+| AMD (RADV)  | 20.2             | **22.0**            |
+| Nvidia      | 470.82           | **510.47.03**       |
+| Intel (ANV) | 22.0             | **22.0**            |
 
 ## Windows
 While using DXVK on Windows may work, we do not and cannot offically support it. Many games will work just fine on a bare-bones Windows setup, but there are many reasons for this not to work that are outside our control, including but not limited to:
@@ -26,4 +50,4 @@ While using DXVK on Windows may work, we do not and cannot offically support it.
 - Tight integration of vendor-specific libraries such as NVAPI, AMDAGS, Ansel etc., which will fail to initialize with DXVK and not all games handle this gracefully
 - Anti-cheat systems, or weird DLL loading mechanisms where the game loads some libraries from System32 and some from the install directory
 - Broken or incomplete driver installs on laptops and other pre-built systems
-- Slight inaccuracies in our DXGI implementation that are extremely hard to figure out and fix due to the lack of documentation
+- Subtle bugs in our DXGI implementation, which are hard to figure out
