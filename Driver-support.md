@@ -16,11 +16,8 @@ The following Linux drivers are supported:
 
 ### Required Vulkan extensions
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
-- ```VK_EXT_custom_border_color```: Some games may not render correctly without this extension.
-- ```VK_EXT_depth_clip_enable```: Some games may not render correctly without this extension.
-- ```VK_EXT_robustness2```: DXVK will not run without this extension.
+- ```VK_EXT_robustness2```: DXVK will not run without this extension. The `nullDescriptor` and `robustBufferAccess2` features are required.
 - ```VK_EXT_transform_feedback```: Required for D3D10 and D3D11 support.
-- ```VK_EXT_vertex_attribute_divisor```: Some games may not render correctly without this extension.
 
 ### Optional Vulkan extensions
 The following extensions are not required, but can lead to a better gameplay experience.
