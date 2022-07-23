@@ -50,3 +50,4 @@ While using DXVK on Windows may work, we do not and cannot offically support it.
 - Anti-cheat systems, or weird DLL loading mechanisms where the game loads some libraries from System32 and some from the install directory
 - Broken or incomplete driver installs on laptops and other pre-built systems
 - Subtle bugs in our DXGI implementation, which are hard to figure out
+- **Windows 7 issues will be ignored.** Do not use DXVK as a workaround for outdated operating systems and then complain if things don't work as expected.
