@@ -13,8 +13,6 @@ Currently unsupported features:
 
 Shared Resources are partially supported, with the following restrictions:
 - Proton patches are required.
-- Only 2D textures are currently supported, shared fences are not.
-- Only D3D9 and D3D11 are supported. Sharing resources with Vulkan or D3D12 will not work.
 - `IDXGIKeyedMutex` is unsupported due to extremely poor documentation.
 - This does not and will never work **at all** on Windows.
 
