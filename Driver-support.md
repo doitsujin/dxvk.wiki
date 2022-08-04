@@ -12,7 +12,7 @@ The following Linux drivers are supported:
 | Nvidia      | 510.47.03        | **515.49.06** (beta)|
 | Intel (ANV) | 22.0             | **22.0**            |
 
-**Note:** Nvidia's Kepler architecture (most GTX 600 / 700 series) is no longer supported. Please use DXVK 1.10.2 in combination with these cards.
+**Note:** Nvidia's Kepler architecture (most GTX 600 / 700 series) is no longer supported. Please use DXVK 1.10.3 in combination with these cards.
 
 ### Required Vulkan extensions
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
@@ -32,7 +32,7 @@ While not directly supported, the following drivers may work:
 - **AMDVLK**: Generally good compatibility, but shader compilation is extremely slow on this driver. RX 400 series or newer GPU required.
 - **AMDGPU-PRO**: Mediocre compatibility, but performance may be better than on other drivers in specific games on some GPUs. RX 400 series or newer GPU required.
 
-## DXVK 1.10.2
+## DXVK 1.10.3
 
 Legacy versions of DXVK require a **Vulkan 1.1** capable driver.
 
