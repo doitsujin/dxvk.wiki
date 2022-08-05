@@ -67,7 +67,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 
 ## Render State
 **Do:**
-- Batch draw calls that use the same set of shaders and render state. Switching Vulkan pipelines is expensive and may affect CPU and GPU performance. The following methods can triggers a pipeline swap:
+- Batch draw calls that use the same set of shaders and render state. Switching Vulkan pipelines is expensive and may affect CPU and GPU performance. The following methods can trigger a pipeline swap:
   - `Set*Shader`.
   - `IASetInputLayout`.
   - `IASetPrimitiveTopology`.
