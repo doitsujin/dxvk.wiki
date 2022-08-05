@@ -3,12 +3,12 @@ This page describes the behaviour of DXVK in various D3D11 workloads, and may be
 Note that this page is written for DXVK 2.0 and later. Older versions may behave differently.
 
 ## Shaders
-#### Do:
+**Do:**
 - Compile all shaders (as in, calling `ID3D11Device::Create*Shader`) that will be used during gameplay during loading screens or in the game menu. DXVK will start creating Vulkan pipeline libraries or complete Vulkan pipelines in the background.
 - Prefer `StructuredBuffer<...>` and `RWStructuredBuffer<...>` over typed views with `R32`, `R32G32`, `R32G32B32` and `R32G32B32A32` formats. Structured buffers are more efficient in our implementation, and easier for Vulkan drivers to optimize.
 - Calling `ID3D11Device::Create*Shader` from one single thread is usually sufficient. DXVK will perform the time-consuming parts of shader compilation on dedicated worker threads.
 
-#### Avoid:
+**Avoid:**
 - Do not compile shaders "on demand", i.e. just before they are first used in a draw. Doing so **will** cause stutter that is more severe than on native D3D11 drivers.
 - Do not use stream output. DXVK supports this feature, but it is usually less efficient than compute shaders on modern hardware.
 - Do not use class linkage. DXVK does not support this feature.
@@ -22,21 +22,21 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 - When updating constant buffers, `MAP_WRITE_DISCARD` and `UpdateSubresource` have similar performance characteristics if the entire buffer is written in both cases.
 
 ## Resources
-#### Do:
+**Do:**
 - Prefer strongly typed image formats for render targets and other high-bandwidth images. Using `_TYPELESS` formats may negatively affect GPU performance.
 - Prefer initializing read-only textures during creation via `D3D11_SUBRESOURCE_DATA` rather than using `UpdateSubresource` after creation. This may avoid a redundant clear and allows us to execute the upload on a dedicated transfer or compute queue.
 - Create render targets and any other high-bandwidth resources early. This makes it more likely for those resources to end up in video memory even when video memory is exhausted.
 - Suballocate from large index and vertex buffers and use the `StartIndexLocation` and `BaseVertexLocation` draw parameters to avoid overhead from frequent re-binding.
 - For mapped resources created with `D3D11_USAGE_DYNAMIC`, always write full cache lines for optimal CPU performance. DXVK will generally allocate these resources in host-visible video memory, especially on systems with Resizeable BAR enabled.
 
-#### Avoid:
+**Avoid:**
 - Do not use large textures with `D3D11_USAGE_DYNAMIC` and non-zero bind flags.
 - Try not to create many tiny buffers. Doing so may cause memory fragmentation and overhead.
 - Avoid `MAP_WRITE` on staging resources that are still in use by the GPU. DXVK will try to avoid stalls, but this comes at the cost of both CPU performance and memory usage.
 - **NEVER** perform a CPU read from a resource that was created without the `D3D11_CPU_ACCESS_READ` flag.
 
 ## Commands
-#### Do:
+**Do:**
 - Use `GenerateMips` rather than a custom render pass to generate mip maps if linear filtering is sufficient for your application.
 - Clear or discard (using `DiscardView`) render targets when binding them for rendering for the first time within a frame, if the previous contents are no longer needed. This saves CPU work and may enable some driver optimizations compared to clearing at a different time within the frame. Prefer the following pattern:
   ```c++
@@ -52,7 +52,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
   - For `DrawInstancedIndirect`, consecutive draw arguments should be 16 bytes apart.
   This way, we can merge consecutive indirect draws into a single `vkCmdDrawIndexedIndirect` or `vkCmdDrawIndirect` call and hit fast paths on all hardware.
 
-#### Avoid:
+**Avoid:**
 - Do not bind a new set of vertex buffers on every draw call. Doing so can become the primary CPU bottleneck.
 - Do not redundantly set state or bind resources multiple times before a draw call. The following example is inefficient on our implementation:
   ```c++
@@ -66,7 +66,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 - **Do not rely on vendor-specific extensions** provided by NVAPI or AMDAGS. These are generally not supported.
 
 ## Render State
-#### Do:
+**Do:**
 - Batch draw calls that use the same set of shaders and render state. Switching Vulkan pipelines is expensive and may affect CPU and GPU performance. The following methods can triggers a pipeline swap:
   - `Set*Shader`.
   - `IASetInputLayout`.
@@ -77,15 +77,15 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
   - `RSSetState` if the `FillMode` or `DepthClipEnable` members differ from the currently bound rasterizer state. Only changing `CullMode` and `FrontCounterClockwise` is cheaper.
     - Depth bias is more complicated: Given two rasterizer states, if all depth bias members are zero in one state but not in the other, then a pipeline swap is necessary. If depth bias members are non-zero in both, changing the depth bias values is cheaper.
 
-#### Avoid:
+**Avoid:**
 - For rasterizer states, **avoid** setting `FillMode` to `D3D11_FILL_WIREFRAME`, and **avoid** setting `DepthClipEnable` to `FALSE`. Doing so forces us to compile Vulkan pipelines at draw time, which may cause stutter.
 
 ## Deferred contexts
-#### Do:
+**Do:**
 - Use Deferred Contexts for multithreaded rendering if your application is otherwise bound by its own rendering thread.
 - Keep the number of `ID3D11CommandList` objects used in a frame reasonably small (~a few dozen), and record at least 50-100 draws into each command list.
 - Set the `RestoreContextState` parameter to `FALSE` in both `ExecuteCommandList` and `FinishCommandList`.
 
-#### Avoid:
+**Avoid:**
 - Do not `MAP_WRITE_DISCARD` the same resource (e.g. constant buffer) on multiple deferred contexts at the same time as this will cause lock contention. Prefer using one dedicated constant buffer per thread.
 - Do not execute the same `ID3D11CommandList` multiple times per frame. DXVK does not support this by default.
