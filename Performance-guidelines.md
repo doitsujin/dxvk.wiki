@@ -33,7 +33,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 - Do not use large textures with `D3D11_USAGE_DYNAMIC` and non-zero bind flags. Partial writes to such resources are inefficient on our implementation.
 - Try not to create many tiny buffers. Doing so may cause memory fragmentation and overhead.
 - Avoid `MAP_WRITE` on staging resources that are still in use by the GPU. DXVK will try to avoid stalls, but this comes at the cost of both CPU performance and memory usage.
-- **NEVER** perform a CPU read from a resource that was created without the `D3D11_CPU_ACCESS_READ` flag.
+- **NEVER** perform a CPU read from a resource that was created without the `D3D11_CPU_ACCESS_READ` flag. In the worst case, these resources are allocated in VRAM and have to be read back over PCI-E, which can very quickly become a major bottleneck.
 
 ## Commands
 **Do:**
