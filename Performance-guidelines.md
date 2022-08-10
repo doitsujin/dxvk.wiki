@@ -30,7 +30,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 - For mapped resources created with `D3D11_USAGE_DYNAMIC`, always write full cache lines for optimal CPU performance. DXVK will generally allocate these resources in host-visible video memory, especially on systems with Resizeable BAR enabled.
 
 **Avoid:**
-- Do not use large textures with `D3D11_USAGE_DYNAMIC` and non-zero bind flags.
+- Do not use large textures with `D3D11_USAGE_DYNAMIC` and non-zero bind flags. Partial writes to such resources are inefficient on our implementation.
 - Try not to create many tiny buffers. Doing so may cause memory fragmentation and overhead.
 - Avoid `MAP_WRITE` on staging resources that are still in use by the GPU. DXVK will try to avoid stalls, but this comes at the cost of both CPU performance and memory usage.
 - **NEVER** perform a CPU read from a resource that was created without the `D3D11_CPU_ACCESS_READ` flag.
