@@ -50,6 +50,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 - When using indirect draws with no state changes in between, keep the stride between multiple draw arguments consistent:
   - For `DrawIndexedInstancedIndirect`, consecutive draw arguments should be 20 bytes apart.
   - For `DrawInstancedIndirect`, consecutive draw arguments should be 16 bytes apart.
+
   This way, we can merge consecutive indirect draws into a single `vkCmdDrawIndexedIndirect` or `vkCmdDrawIndirect` call and hit fast paths on all hardware.
 
 **Avoid:**
