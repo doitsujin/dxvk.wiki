@@ -23,7 +23,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 
 ## Resources
 **Do:**
-- Prefer strongly typed image formats for render targets and other high-bandwidth images. Using `_TYPELESS` formats may negatively affect GPU performance.
+- Prefer strongly typed image formats for render targets and other high-bandwidth images. Using `_TYPELESS` formats may negatively affect GPU performance, especially if `D3D11_BIND_UNORDERED_ACCESS` is set.
 - Prefer initializing read-only textures during creation via `D3D11_SUBRESOURCE_DATA` rather than using `UpdateSubresource` after creation. This may avoid a redundant clear and allows us to execute the upload on a dedicated transfer or compute queue.
 - Create render targets and any other high-bandwidth resources early. This makes it more likely for those resources to end up in video memory even when video memory is exhausted.
 - Suballocate from large index and vertex buffers and use the `StartIndexLocation` and `BaseVertexLocation` draw parameters to avoid overhead from frequent re-binding.
