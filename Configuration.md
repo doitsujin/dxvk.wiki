@@ -20,5 +20,3 @@ One or more configuration options can be restricted to a single application as f
 dxvk.option = value
 ```
 This overrides the given option for `app.exe`, other applications remain unaffected. The name matching will work even if the exe name contains a `[` or `]` character itself, wildcards however are not and will not be supported.
-
-**Note:** This feature is not yet available in version 1.0.3.
