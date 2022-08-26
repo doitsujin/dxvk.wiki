@@ -14,7 +14,7 @@ DXVK supports the following optional features, provided that the Vulkan driver a
   - The corresponding Vulkan functionality is provided by `VK_EXT_conservative_rasterization`.
 - Exporting Viewport Index and Render Target Array Index from vertex shaders or domain shaders.
   - This is expressed by the **VPAndRTArrayIndexFromAnyShaderFeedingRasterizer** feature in D3D11.
-  - The corresponding Vulkan features are `VkPhysicalDeviceVulkan12Features::shaderOutputViewportIndex` and `VkPhysicalDeviceVulkan12Features::shaderOutputLayer`.
+  - The corresponding Vulkan features are `shaderOutputViewportIndex` and `shaderOutputLayer`.
 - Exporting the Stencil Reference from pixel shaders.
   - This is expressed by the **PSSpecifiedStencilRefSupported** feature in D3D11.
   - The corresponding Vulkan functionality is provided by `VK_EXT_shader_stencil_export`.
