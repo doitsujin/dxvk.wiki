@@ -30,7 +30,7 @@ The following core API features are unsupported:
 - **Target-independent rasterization**: In case a render target is bound, the ForcedSampleCount parameter of the current rasterizer state gets ignored.
   - ForcedSampleCount is supported when performing UAV rendering, i.e. rendering **without** any bound render targets.
   - Most Vulkan drivers do not support 16x MSAA.
-- **Video APIs**.
+- **Video APIs**. These are generally not supported.
   - There is rudimentary support for `ID3D11VideoContext::VideoProcessorBlt`, and related functionality required for setup.
 
 The following **optional** features are unsupported:
