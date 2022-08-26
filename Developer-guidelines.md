@@ -25,7 +25,7 @@ DXVK supports the following optional features, provided that the Vulkan driver a
 The following core API features are unsupported:
 - **Class linkage**. Compiling shaders that rely on this feature will fail.
 - **Predication**. Calls to SetPredication are ignored.
-  - Support for predicated draws and dispatches may be implemented in the future, but clears and copy operations will remain unsupported.
+  - Support for predicated draws and dispatches may be implemented in the future, other operations will remain unsupported.
   - Prefer using indirect draws or dispatches instead.
 - **Target-independent rasterization**: In case a render target is bound, the ForcedSampleCount parameter of the current rasterizer state gets ignored.
   - ForcedSampleCount is supported when performing UAV rendering, i.e. rendering **without** any bound render targets.
