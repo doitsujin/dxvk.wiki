@@ -11,4 +11,4 @@ In order to get the best results, the following steps are recommended:
 Up-to-date builds can be found [here](https://github.com/doitsujin/dxvk/actions/workflows/artifacts.yml?query=branch%3Amaster).
 
 ## Game developer info
-When targeting the Steam Deck or porting a D3D11 game, please check the [https://github.com/doitsujin/dxvk/wiki/Developer-guidelines](Developer guidelines) page for available feature support, implementation quirks, and performance considerations.
+When targeting the Steam Deck or porting a D3D11 game, please check the [Developer guidelines](https://github.com/doitsujin/dxvk/wiki/Developer-guidelines) page for available feature support, implementation quirks, and performance considerations.
