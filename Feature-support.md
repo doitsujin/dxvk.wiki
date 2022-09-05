@@ -7,8 +7,9 @@ DXVK supports the following optional features, provided that the Vulkan driver a
   - Multisampled tiled resources are **not** supported on all Vulkan drivers.
   - Sharing tiled resources or tile pools between multiple D3D devices is not supported.
   - Shader feedback on raw or structured buffer loads may be inaccurate if a single load straddles 64k pages.
-- Conservative Rasterization: Up to **Tier 2**.
+- Conservative Rasterization: Up to **Tier 3**.
   - The corresponding Vulkan functionality is provided by `VK_EXT_conservative_rasterization`.
+  - Some Vulkan drivers do not support `SV_InnerCoverage` and will be limited to Tier 2.
 - Exporting Viewport Index and Render Target Array Index from vertex shaders or domain shaders.
   - This is expressed by the **VPAndRTArrayIndexFromAnyShaderFeedingRasterizer** feature in D3D11.
   - The corresponding Vulkan features are `shaderOutputViewportIndex` and `shaderOutputLayer`.
