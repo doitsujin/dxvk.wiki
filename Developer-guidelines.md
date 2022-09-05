@@ -15,7 +15,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 - Avoid writing to UAVs from pixel shaders in a large number of draw calls. Our implementation does not handle this efficiently, and doing so will lead to reduced GPU and CPU performance. In particular, the following situations are bad:
   - Mixing draws which *do* perform UAV writes with draws that *don't*. Switching between these modes is inefficient in our implementation and we will insert a barrier.
   - Writing to the same UAV in consecutive draws. D3D11 requires us to insert a barrier between those draws.
-- In shader code, avoid unrolling large loops. Doing so makes it harder for Vulkan drivers to optimize.
+- In shader code, avoid unrolling large loops. Excessive unrolling increases compile times and makes it harder for Vulkan drivers to optimize.
 
 ## Constant buffers
 - Use `*SetConstantBuffers1` to bind sub-ranges of a larger constant buffer. This is by far the fastest path on our implementation. Ideally, only map the buffer with `MAP_WRITE_DISCARD` a few times per frame and write as much data as possible at once, but if that is not viable, using `MAP_WRITE_NO_OVERWRITE` between draws is still good.
@@ -31,13 +31,18 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 
 **Avoid:**
 - Do not use large textures with `D3D11_USAGE_DYNAMIC` and non-zero bind flags. Partial writes to such resources are inefficient on our implementation.
+  - Prefer `UpdateSubresource` for texure updates.
+  - Textueres with no bind flags as well as `D3D11_USAGE_STAGING` resources are unaffected by this.
+- Avoid mapping textures with `D3D11_USAGE_DEFAULT`.
+  - We either use staging buffers or linear images to implement this, both of which have drawbacks.
+  - Prefer `UpdateSubresource` for texure updates.
+  - Prefer a `D3D11_USAGE_STAGING` resource for readbacks.
 - Try not to create many tiny buffers. Doing so may cause memory fragmentation and overhead.
 - Avoid `MAP_WRITE` on staging resources that are still in use by the GPU. DXVK will try to avoid stalls, but this comes at the cost of both CPU performance and memory usage.
 - **NEVER** perform a CPU read from a resource that was created without the `D3D11_CPU_ACCESS_READ` flag. In the worst case, these resources are allocated in VRAM and have to be read back over PCI-E, which can very quickly become a major bottleneck.
 
 ## Commands
 **Do:**
-- Use `GenerateMips` rather than a custom render pass to generate mip maps if linear filtering is sufficient for your application.
 - Clear or discard (using `DiscardView`) render targets when binding them for rendering for the first time within a frame, if the previous contents are no longer needed. This saves CPU work and may enable some driver optimizations compared to clearing at a different time within the frame. Prefer the following pattern:
   ```c++
   context->OMSetRenderTargets(n, rtvs, dsv);
@@ -47,6 +52,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
   ...
   context->Draw(...);
   ```
+- Use `GenerateMips` rather than a custom render pass to generate mip maps if linear filtering is sufficient for your application.
 - When using indirect draws with no state changes in between, keep the stride between multiple draw arguments consistent:
   - For `DrawIndexedInstancedIndirect`, consecutive draw arguments should be 20 bytes apart.
   - For `DrawInstancedIndirect`, consecutive draw arguments should be 16 bytes apart.
@@ -85,6 +91,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 **Do:**
 - Use Deferred Contexts for multithreaded rendering if your application is otherwise bound by its own rendering thread.
 - Keep the number of `ID3D11CommandList` objects used in a frame reasonably small (~a few dozen), and record at least 50-100 draws into each command list.
+  - `ExecuteCommandLists` is relatively cheap since our implementation forwards pre-processed commands to a background worker.
 - Set the `RestoreContextState` parameter to `FALSE` in both `ExecuteCommandList` and `FinishCommandList`.
 
 **Avoid:**
