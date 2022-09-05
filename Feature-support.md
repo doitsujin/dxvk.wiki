@@ -35,6 +35,7 @@ The following **optional** features are unsupported:
   - There is no corresponding Vulkan feature with good driver support.
 - **Minimum precision**.
   - Shader instruction hits to use relaxed precision for certain instructions are ignored.
+    Since DXBC does not natively support 16-bit types, this cannot be supported without a more elaborate compiler infrastructure.
 
 ### Shared resources
 Shared Resources are partially supported, with the following restrictions:
