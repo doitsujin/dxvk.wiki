@@ -17,6 +17,8 @@ DXVK supports the following optional features, provided that the Vulkan driver a
   - This is expressed by the **PSSpecifiedStencilRefSupported** feature in D3D11.
   - The corresponding Vulkan functionality is provided by `VK_EXT_shader_stencil_export`.
   - Not all hardware can support this.
+- Double-precision shader instructions
+  - This is expressed by the **DoublePrecisionFloatShaderOps** and **ExtendedDoublesShaderInstructions** features in D3D11.
 
 ### Unsupported features:
 The following core API features are unsupported:
@@ -36,6 +38,8 @@ The following **optional** features are unsupported:
 - **Minimum precision**.
   - Shader instruction hits to use relaxed precision for certain instructions are ignored.
     Since DXBC does not natively support 16-bit types, this cannot be supported without a more elaborate compiler infrastructure.
+
+The code that determines D3D11 feature support can be found [here](https://github.com/doitsujin/dxvk/blob/master/src/d3d11/d3d11_features.cpp).
 
 ### Shared resources
 Shared Resources are partially supported, with the following restrictions:
