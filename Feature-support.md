@@ -33,6 +33,8 @@ The following core API features are unsupported:
 The following **optional** features are unsupported:
 - **Rasterizer Ordered Views**.
   - There is no corresponding Vulkan feature with good driver support.
+- **Minimum precision**.
+  - Shader instruction hits to use relaxed precision for certain instructions are ignored.
 
 ### Shared resources
 Shared Resources are partially supported, with the following restrictions:
