@@ -5,7 +5,6 @@ DXVK supports D3D11 up to Feature Level **12_0**.
 DXVK supports the following optional features, provided that the Vulkan driver and GPU support the corresponding features:
 - Tiled Resources: Up to **Tier 3**.
   - Multisampled tiled resources are **not** supported on all Vulkan drivers.
-    - While technically required by D3D11, DXVK ignores this requirement.
   - Sharing tiled resources or tile pools between multiple D3D devices is not supported.
   - Shader feedback on raw or structured buffer loads may be inaccurate if a single load straddles 64k pages.
 - Conservative Rasterization: Up to **Tier 2**.
