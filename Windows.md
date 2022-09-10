@@ -21,7 +21,7 @@ While any of these **may** work with DXVK, please disable any potentially proble
 **Note:** The RTSS overlay is implemented as a Vulkan layer, and gets loaded even if the application is not running. Recent RTSS versions should work with DXVK, but if not, the software may need to be uninstalled.
 
 ### Vendor-specific libraries
-Games that tightly integrate AMDAGS or NVAPI libraries without error checking or fallback code paths will generally not work with DXVK on Windows. These libraries will generally try to interact with the D3D11 user-mode driver directly, and will crash or otherwise fail if any device or resource passed to their functions was not created through the native D3D11 runtime.
+Games that tightly integrate AMDAGS or NVAPI libraries may not work with DXVK on Windows if they do not handle errors gracefully and provide fallback paths. These libraries will generally try to interact with the D3D11 user-mode driver directly, and will crash or otherwise fail if any device or resource passed to their functions was not created through the native D3D11 runtime.
 
 ### Graphics drivers
 Specifically for AMD and Intel GPUs, we generally do not test the Windows drivers with DXVK, and both drivers may have issues running specific games with DXVK, sometimes only on specific GPU generations. In general, unless a game is also known to be broken on the corresponding Linux drivers, or if an issue can be proven to be a DXVK regression (e.g. by comparing to an older DXVK version), or otherwise a plain bug (e.g. by debugging the Vulkan side), we are not interested in bug reports specific to these drivers.
