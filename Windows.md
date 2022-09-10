@@ -16,7 +16,7 @@ Third-party software that interacts with D3D11 and/or Vulkan at the API level wi
 - Open Broadcaster Software recording
 - Certain game mods (e.g. FiveM)
 
-While any of these **may** work with DXVK, please disable any potentially problematic overlay or software when running into issues.
+While any of these **may** work with DXVK, please disable any potentially problematic software when running into issues.
 
 **Note:** The RTSS overlay is implemented as a Vulkan layer, and gets loaded even if the application is not running. Recent RTSS versions should work with DXVK, but if not, the software may need to be uninstalled.
 
