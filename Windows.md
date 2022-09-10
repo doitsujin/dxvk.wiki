@@ -24,7 +24,7 @@ While any of these **may** work with DXVK, please disable any potentially proble
 Games that tightly integrate AMDAGS or NVAPI libraries without error checking or fallback code paths will generally not work with DXVK on Windows. These libraries will generally try to interact with the D3D11 user-mode driver directly, and will crash or otherwise fail if any device or resource passed to their functions was not created through the native D3D11 runtime.
 
 ### Graphics drivers
-Specifically for AMD and Intel GPUs, we generally do not test the Windows drivers with DXVK, and both drivers may have issues running specific games with DXVK, sometimes only on specific GPU generations. In general, unless a game is also known to be broken on the corresponding Linux drivers, or if an issue can be proven to be caused by DXVK misbehaving (e.g. via Vulkan validation), we are not interested in issues specific to these drivers.
+Specifically for AMD and Intel GPUs, we generally do not test the Windows drivers with DXVK, and both drivers may have issues running specific games with DXVK, sometimes only on specific GPU generations. In general, unless a game is also known to be broken on the corresponding Linux drivers, or if an issue can be proven to be caused by DXVK misbehaving (e.g. via Vulkan validation), we are not interested in bug reports specific to these drivers.
 
 This generally does not apply to Nvidia GPUs, since the Vulkan driver is largely shared between both platforms.
 
