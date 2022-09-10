@@ -4,9 +4,11 @@ While using DXVK on Windows may generally work, especially on a clean and well-m
 ### DLL loading issues
 Some games fail to load all required DXVK DLLs even when they are correctly placed next to the game's executable. Applicatons **may** choose to only load DLLs from the system's `System32` directory rather than the exxecutable path, in which case the game will either crash or continue using the native D3D implementation. A common scenario that causes a crash is when the game loads `dxgi.dll` from `System32`, but then uses the `d3d11.dll` provided by DXVK.
 
-**Note:** Similarly, some games will refuse to run with DXVK DLLs even if it could theoretically work. This commonly affects multiplayer games with anti-cheat systems.
+Similarly, some games will refuse to run with DXVK DLLs even if it could theoretically work. This commonly affects games with anti-cheat systems, such as Genshin Impact.
 
 **Note:** Make sure to use the 32-bit DLLs for 32-bit games. Windows applications will never load DLLs of the wrong architecture.
+
+**Note: DO NOT** replace System32 or SysWOW64 DLLs with DXVK's. This **will** break your Windows install.
 
 ### Third-party software
 Third-party software that interacts with D3D11 and/or Vulkan at the API level will often interfere with DXVK and cause it to crash or not work as expected. This includes the following applications:
