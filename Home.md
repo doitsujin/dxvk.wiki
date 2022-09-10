@@ -6,10 +6,10 @@ DXVK provides a Vulkan-based translation layer for D3D9, D3D10 and D3D11, which 
 - Up-to-date development builds can be found [here](https://github.com/doitsujin/dxvk/actions/workflows/artifacts.yml?query=branch%3Amaster).
 
 ## User info
-When running into issues:
-- Please keep your drivers up to date. Check the [Driver support](https://github.com/doitsujin/dxvk/wiki/Driver-support) page for driver version requirements.
-- For details on how to help troubleshoot issues with any given game, please check the [Using Apitrace](https://github.com/doitsujin/dxvk/wiki/Using-Apitrace) page.
-- For Windows users, please check the [Windows](https://github.com/doitsujin/dxvk/wiki/Windows) page for common issues.
+When running into issues, please check the following pages:
+- [Driver support](https://github.com/doitsujin/dxvk/wiki/Driver-support) for information on required or recommended drivers.
+- [Using Apitrace](https://github.com/doitsujin/dxvk/wiki/Using-Apitrace) for instructions on how to record a trace when reporting a bug.
+- [Windows](https://github.com/doitsujin/dxvk/wiki/Windows) when using DXVK in a Windows environment.
 
 ## Game developer info
 When targeting the Steam Deck or porting a D3D11 game, please check the following pages:
