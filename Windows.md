@@ -8,7 +8,7 @@ Similarly, some games will refuse to run with DXVK DLLs even if it could theoret
 
 **Note:** Make sure to use the 32-bit DLLs for 32-bit games. Windows applications will never load DLLs of the wrong architecture.
 
-**Note: DO NOT** replace System32 or SysWOW64 DLLs with DXVK's. This **will** break your Windows install.
+**Note: DO NOT** replace Windows DLLs in `System32` or `SysWOW64` with DXVK's. This **will** break your Windows install.
 
 ### Third-party software
 Third-party software that interacts with D3D11 and/or Vulkan at the API level will often interfere with DXVK and cause it to crash or not work as expected. This includes the following applications:
