@@ -41,13 +41,3 @@ Legacy versions of DXVK require a **Vulkan 1.1** capable driver.
 | AMD (RADV)  | 20.2             | **22.0**            |
 | Nvidia      | 470.82           | **510.47.03**       |
 | Intel (ANV) | 22.0             | **22.0**            |
-
-## Windows
-While using DXVK on Windows may work, we do not and cannot offically support it. Many games will work just fine on a bare-bones Windows setup, but there are many reasons for this not to work that are outside our control, including but not limited to:
-- Third-party software interfering, especially any sort of overlay that may be integrated into game launchers
-- Third-party Vulkan layers interfering even when the corresponding software is not running, sometimes seen with the RTSS performance overlay
-- Tight integration of vendor-specific libraries such as NVAPI, AMDAGS, Ansel etc., which will fail to initialize with DXVK and not all games handle this gracefully
-- Anti-cheat systems, or weird DLL loading mechanisms where the game loads some libraries from System32 and some from the install directory
-- Broken or incomplete driver installs on laptops and other pre-built systems
-- Subtle bugs in our DXGI implementation, which are hard to figure out
-- **Windows 7 issues will be ignored.** Do not use DXVK as a workaround for outdated operating systems and then complain if things don't work as expected.
