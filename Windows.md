@@ -6,6 +6,8 @@ Some games fail to load all required DXVK DLLs even when they are correctly plac
 
 **Note:** Similarly, some games will refuse to run with DXVK DLLs even if it could theoretically work. This commonly affects multiplayer games with anti-cheat systems.
 
+**Note:** Make sure to use the 32-bit DLLs for 32-bit games. Windows applications will never load DLLs of the wrong architecture.
+
 ### Third-party software
 Third-party software that interacts with D3D11 and/or Vulkan at the API level will often interfere with DXVK and cause it to crash or not work as expected. This includes the following applications:
 - Any overlay provided by game launchers (Steam, Epic Games Store, Uplay, Origin)
