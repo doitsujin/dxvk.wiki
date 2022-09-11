@@ -44,5 +44,8 @@ The code that determines D3D11 feature support can be found [here](https://githu
 ### Shared resources
 Shared Resources are partially supported, with the following restrictions:
 - Proton patches are required.
+- Not all formats that are guaranteed to be shareable by D3D11 are supported by all drivers.
 - `IDXGIKeyedMutex` is unsupported due to extremely poor documentation.
 - This does not and will never work **at all** on Windows.
+
+If at all possible, please avoid sharing resources between different APIs, or different devices of the same API.
