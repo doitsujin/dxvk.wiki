@@ -1,5 +1,5 @@
 ## Feature support
-DXVK supports D3D11 up to Feature Level **12_0**.
+DXVK supports D3D11 up to Feature Level **12_1**.
 
 ### Optional feature support
 DXVK supports the following optional features, provided that the Vulkan driver and GPU support the corresponding features:
@@ -10,6 +10,9 @@ DXVK supports the following optional features, provided that the Vulkan driver a
 - Conservative Rasterization: Up to **Tier 3**.
   - The corresponding Vulkan functionality is provided by `VK_EXT_conservative_rasterization`.
   - Some Vulkan drivers do not support `SV_InnerCoverage` and will be limited to Tier 2.
+- **Rasterizer Ordered Views**.
+  - The corresponding Vulkan functionality is provided by `VK_EXT_fragment_shader_interlock`.
+  - This is currently unsupported on AMD drivers.
 - Exporting Viewport Index and Render Target Array Index from vertex shaders or domain shaders.
   - This is expressed by the **VPAndRTArrayIndexFromAnyShaderFeedingRasterizer** feature in D3D11.
   - The corresponding Vulkan features are `shaderOutputViewportIndex` and `shaderOutputLayer`.
@@ -33,8 +36,6 @@ The following core API features are unsupported:
   - There is rudimentary support for `ID3D11VideoContext::VideoProcessorBlt`, and related functionality required for setup.
 
 The following **optional** features are unsupported:
-- **Rasterizer Ordered Views**.
-  - There is no corresponding Vulkan feature with good driver support.
 - **Minimum precision**.
   - Shader instruction hits to use relaxed precision for certain instructions are ignored.
     Since DXBC does not natively support 16-bit types, this cannot be supported without a more elaborate compiler infrastructure.
