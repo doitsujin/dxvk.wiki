@@ -29,7 +29,7 @@ The following core API features are unsupported:
 - **Predication**. Calls to SetPredication are ignored.
   - Support for predicated draws and dispatches may be implemented in the future, other operations will remain unsupported.
   - Prefer using indirect draws or dispatches instead.
-- **Target-independent rasterization**: In case a render target is bound, the ForcedSampleCount parameter of the current rasterizer state gets ignored.
+- **Target-independent rasterization**: In case a render target is bound, the ForcedSampleCount parameter of the current rasterizer state will be ignored.
   - ForcedSampleCount is supported when performing UAV rendering, i.e. rendering **without** any bound render targets.
   - Most Vulkan drivers do not support 16x MSAA.
 - **Video APIs**. These are generally not supported.
@@ -38,7 +38,7 @@ The following core API features are unsupported:
 The following **optional** features are unsupported:
 - **Minimum precision**.
   - Shader instruction hits to use relaxed precision for certain instructions are ignored.
-    Since DXBC does not natively support 16-bit types, this cannot be supported without a more elaborate compiler infrastructure.
+    Since DXBC does not natively support 16-bit types, this cannot be supported without a better compiler infrastructure.
 
 The code that determines D3D11 feature support can be found [here](https://github.com/doitsujin/dxvk/blob/master/src/d3d11/d3d11_features.cpp).
 
