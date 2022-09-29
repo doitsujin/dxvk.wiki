@@ -9,7 +9,7 @@ The following Linux drivers are supported:
 | Driver      | Required version | Recommended version |
 |-------------|------------------|---------------------|
 | AMD (RADV)  | 22.0             | **22.2**            |
-| Nvidia      | 510.47.03        | **515.49.06** (beta)|
+| Nvidia      | 510.47.03        | **515.49.18** (beta)|
 | Intel (ANV) | 22.0             | **22.2**            |
 
 **Note:** Nvidia drivers 515.49.10 and 515.49.15 are known to have issues with numerous games.
