@@ -25,7 +25,7 @@ The following extensions are not required, but can lead to a better gameplay exp
   - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
 - ```VK_EXT_shader_module_identifier```: Further improvements when graphics pipeline libraries are supported.
 
-**Note:** `VK_EXT_graphics_pipeline_library` is currently only supported by Nvidia's Vulkan developer beta driver.
+**Note:** `VK_EXT_graphics_pipeline_library` is currently only supported by Nvidia drivers.
 
 ### Other drivers
 While not directly supported, the following drivers may work:
