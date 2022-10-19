@@ -16,14 +16,15 @@ The following Linux drivers are supported:
 
 ### Required Vulkan extensions
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
-- ```VK_EXT_robustness2```: DXVK will not run without this extension. The `nullDescriptor` and `robustBufferAccess2` features are required.
-- ```VK_EXT_transform_feedback```: Required for D3D10 and D3D11 support.
+- `VK_EXT_robustness2`: DXVK will not run without this extension. The `nullDescriptor` and `robustBufferAccess2` features are required.
+- `VK_EXT_transform_feedback`: Required for D3D10 and D3D11 support.
 
 ### Optional Vulkan extensions
 The following extensions are not required, but can lead to a better gameplay experience.
-- ```VK_EXT_graphics_pipeline_library```: Used to reduce shader compilation stutter.
+- `VK_EXT_graphics_pipeline_library`: Used to reduce shader compilation stutter.
   - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
-- ```VK_EXT_shader_module_identifier```: Further improvements when graphics pipeline libraries are supported.
+- `VK_EXT_extended_dynamic_state3`: 
+- `VK_EXT_shader_module_identifier`: Further improvements when graphics pipeline libraries are supported.
 
 **Note:** `VK_EXT_graphics_pipeline_library` is currently only supported by recent Nvidia drivers.
 
