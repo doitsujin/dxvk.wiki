@@ -85,7 +85,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
     - Depth bias is more complicated: Given two rasterizer states, if all depth bias members are zero in one state but not in the other, then a pipeline swap is necessary. If depth bias members are non-zero in both, changing the depth bias values is cheaper.
 
 **Avoid:**
-- For rasterizer states, **avoid** setting `FillMode` to `D3D11_FILL_WIREFRAME`, and **avoid** setting `DepthClipEnable` to `FALSE`. Doing so forces us to compile Vulkan pipelines at draw time, which may cause stutter.
+- For rasterizer states, **avoid** setting `FillMode` to `D3D11_FILL_WIREFRAME`. Doing so forces us to compile Vulkan pipelines at draw time, which may cause stutter.
 
 ## Deferred contexts
 **Do:**
