@@ -23,7 +23,7 @@ The following extensions are required for correct operation. All drivers listed 
 The following extensions are not required, but can lead to a better gameplay experience.
 - `VK_EXT_graphics_pipeline_library`: Used to reduce shader compilation stutter.
   - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
-- `VK_EXT_extended_dynamic_state3`: May reduce memory use and stutter when graphics pipeline libraries are supported.
+- `VK_EXT_extended_dynamic_state3`: May further reduce memory use and stutter when graphics pipeline libraries are supported.
 - `VK_EXT_shader_module_identifier`: Further improvements when graphics pipeline libraries are supported.
 
 **Note:** `VK_EXT_graphics_pipeline_library` is currently only supported by recent Nvidia drivers.
