@@ -26,7 +26,7 @@ The following extensions are not required, but can lead to a better gameplay exp
 - `VK_EXT_shader_module_identifier`: Further improvements when graphics pipeline libraries are supported, especially in 32-bit games.
 - `VK_EXT_extended_dynamic_state3`: May further reduce memory use and stutter when graphics pipeline libraries are supported.
 
-**Note:** `VK_EXT_graphics_pipeline_library` is currently only supported by recent Nvidia drivers.
+**Note:** `VK_EXT_graphics_pipeline_library` is currently only supported by recent Nvidia drivers, as well as RADV using mesa-git (as of December 16th).  On RADV, set `RADV_PERFTEST=gpl` to enable the feature.
 
 ### Other drivers
 While not directly supported, the following drivers may work:
