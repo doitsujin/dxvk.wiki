@@ -30,8 +30,8 @@ The following extensions are not required, but can lead to a better gameplay exp
 
 ### Other drivers
 While not directly supported, the following drivers may work:
-- **AMDVLK**: Generally good compatibility, but shader compilation is extremely slow on this driver. RX 400 series or newer GPU required.
-- **AMDGPU-PRO**: Mediocre compatibility, but performance may be better than on other drivers in specific games on some GPUs. RX 400 series or newer GPU required.
+- **AMDVLK**: Generally good compatibility and mediocre performance. shader compilation is extremely slow on this driver. RX 400 series or newer GPU required.
+- **AMDGPU-PRO**: Mediocre compatibility and mediocre performance. In specific games, performance may be better than on other drivers on some GPUs. RX 400 series or newer GPU required.
 
 ## DXVK 1.10.3
 
