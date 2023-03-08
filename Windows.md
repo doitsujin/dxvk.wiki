@@ -37,6 +37,14 @@ In some D3D11 applications, using Exclusive Fullscreen can cause issues on Windo
 
 If available, always prefer **Borderless Fullscreen** when running games with DXVK on Windows.
 
+### Nvidia GPUs
+
+If you are using a Nvidia GPU, make sure you set the Vulkan present method to "Prefer native".
+![image](https://user-images.githubusercontent.com/1131720/223780836-0ded1157-310f-4dc4-bfdb-748d4e9ef9b3.png)
+
+Otherwise Nvidia uses DXGI internally for the Vulkan swapchain. DXVK replaces with something that uses the Vulkan swapchain,
+so you end up with infinite recursion.
+
 ### Direct3D 12
 Games that support both D3D11 and D3D12 may try to create a device for both API versions. When using DXVK, this will **only** work if [vkd3d-proton](https://github.com/HansKristian-Work/vkd3d-proton) is used as the D3D12 implementation, in addition to DXVK. Likewise, some D3D12 games will require DXVK's D3D11 implementation to be present.
 
