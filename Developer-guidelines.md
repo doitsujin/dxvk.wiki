@@ -37,6 +37,8 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
   - We either use staging buffers or linear images to implement this, both of which have drawbacks.
   - Prefer `UpdateSubresource` for texure updates.
   - Prefer a `D3D11_USAGE_STAGING` resource for readbacks.
+- Do not create textures with `DXGI_FORMAT_R32G32B32_*`. Vulkan driver support for these formats is limited.
+  **Note:** This does *not* apply to using these formats for vertex buffers or buffer views.
 - Try not to create many tiny buffers. Doing so may cause memory fragmentation and overhead.
 - Avoid `MAP_WRITE` on staging resources that are still in use by the GPU. DXVK will try to avoid stalls, but this comes at the cost of both CPU performance and memory usage.
 - **NEVER** perform a CPU read from a resource that was created without the `D3D11_CPU_ACCESS_READ` flag. In the worst case, these resources are allocated in VRAM and have to be read back over PCI-E, which can very quickly become a major bottleneck.
