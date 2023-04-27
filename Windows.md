@@ -42,7 +42,7 @@ If available, always prefer **Borderless Fullscreen** when running games with DX
 If you are using a Nvidia GPU, make sure you set the Vulkan present method to "Prefer native".
 ![image](https://user-images.githubusercontent.com/1131720/223780836-0ded1157-310f-4dc4-bfdb-748d4e9ef9b3.png)
 
-Otherwise Nvidia uses DXGI internally for the Vulkan swapchain. DXVK replaces with something that uses the Vulkan swapchain,
+Otherwise Nvidia uses DXGI internally for the Vulkan swapchain. DXVK replaces DXGI with an implementation that uses the Vulkan swapchain,
 so you end up with infinite recursion.
 
 ### Direct3D 12
