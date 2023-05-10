@@ -8,7 +8,7 @@ The following Linux drivers are supported:
 
 | Driver      | Required version | Recommended version |
 |-------------|------------------|---------------------|
-| AMD (RADV)  | 22.0             | **22.2**            |
+| AMD (RADV)  | 22.0             | **23.1**            |
 | Nvidia      | 510.47.03        | **520.56.06**       |
 | Intel (ANV) | 22.0             | **22.2**            |
 
@@ -25,8 +25,6 @@ The following extensions are not required, but can lead to a better gameplay exp
   - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
 - `VK_EXT_shader_module_identifier`: Further improvements when graphics pipeline libraries are supported, especially in 32-bit games.
 - `VK_EXT_extended_dynamic_state3`: May further reduce memory use and stutter when graphics pipeline libraries are supported.
-
-**Note:** `VK_EXT_graphics_pipeline_library` is currently only supported by recent Nvidia drivers, as well as RADV using mesa-git (as of December 16th).  On RADV, set `RADV_PERFTEST=gpl` to enable the feature.
 
 ### Other drivers
 While not directly supported, the following drivers may work:
