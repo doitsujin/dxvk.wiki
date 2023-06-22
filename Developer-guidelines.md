@@ -99,3 +99,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 **Avoid:**
 - Do not `MAP_WRITE_DISCARD` the same resource (e.g. constant buffer) on multiple deferred contexts at the same time as this will cause lock contention. Prefer using one dedicated constant buffer per thread.
 - Do not execute the same `ID3D11CommandList` multiple times per frame. DXVK does not support this by default.
+
+## Swap chains
+**Do:**
+- Use [waitable swap chains](https://learn.microsoft.com/en-us/windows/uwp/gaming/reduce-latency-with-dxgi-1-3-swap-chains) in order to control frame pacing. As of DXVK 2.3, this is expected to yield the best results on platforms that properly implement `VK_KHR_present_wait`.
