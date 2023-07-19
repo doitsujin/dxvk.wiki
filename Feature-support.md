@@ -12,7 +12,7 @@ DXVK supports the following optional features, provided that the Vulkan driver a
   - Some Vulkan drivers do not support `SV_InnerCoverage` and will be limited to Tier 2.
 - **Rasterizer Ordered Views**.
   - The corresponding Vulkan functionality is provided by `VK_EXT_fragment_shader_interlock`.
-  - This is currently unsupported on AMD drivers.
+  - Some Vulkan drivers do not implement this functionality even if the hardware can support it.
 - Exporting Viewport Index and Render Target Array Index from vertex shaders or domain shaders.
   - This is expressed by the **VPAndRTArrayIndexFromAnyShaderFeedingRasterizer** feature in D3D11.
   - The corresponding Vulkan features are `shaderOutputViewportIndex` and `shaderOutputLayer`.
