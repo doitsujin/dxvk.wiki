@@ -31,6 +31,8 @@ While not directly supported, the following drivers may work:
 - **AMDVLK**: Generally good compatibility and mediocre performance. shader compilation is extremely slow on this driver. RX 400 series or newer GPU required.
 - **AMDGPU-PRO**: Mediocre compatibility and mediocre performance. In specific games, performance may be better than on other drivers on some GPUs. RX 400 series or newer GPU required.
 
+**We do not provide first-party support for Android or mobile graphics drivers.**
+
 ## DXVK 1.10.3
 
 Legacy versions of DXVK require a **Vulkan 1.1** capable driver.
