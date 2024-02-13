@@ -32,6 +32,11 @@ This generally does not apply to Nvidia GPUs, since the Vulkan driver is largely
 
 **Note:** Please use the latest driver version available from your GPU vendor. Drivers installed by Windows Update tend to be out of date, and on some OEM systems, come without Vulkan support.
 
+### Dozen
+
+Microsoft built a Vulkan to D3D12 translation layer for devices that do not provide a proper Vulkan driver (Qualcomm devices).
+This translation layer is not capable of running DXVK, so having it installed on a system with a real Vulkan driver can cause issues. Make sure you don't have the [OpenCL, OpenGL & Vulkan Compatibility Pack](https://apps.microsoft.com/detail/9NQPSL29BFFF) installed on a system with an AMD, Nvidia or Intel GPU.
+
 ### Full-screen modes
 In some D3D11 applications, using Exclusive Fullscreen can cause issues on Windows due to subtle differences in window handling between Wine, DXVK, and a native Windows environment. While we are not opposed to fixing these issues, the root cause is generally not known, and debugging these problems ourselves is not a high priority. Similarly, alt-tabbing may cause issues in some games.
 
