@@ -1,6 +1,6 @@
 ## DXVK (next release)
 
-Current DXVK development code requires a **Vulkan 1.3** capable driver, as well as **Wine 7.1** or newer for winevulkan support.
+DXVK requires a **Vulkan 1.3** capable driver, as well as **Wine 7.1** or newer for winevulkan support.
 
 In general, please try to keep your graphics drivers up to date as possible, and use at least the latest stable version available for your operating system and your hardware. The table below lists the minimum required versions to run DXVK, as well as versions that provide additional feature support or performance in the **recommended** column. 
 
