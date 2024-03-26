@@ -28,7 +28,7 @@ The following extensions are not required, but can lead to a better gameplay exp
 
 ### Other drivers
 While not directly supported, the following drivers may work:
-- **AMDVLK**: Generally good compatibility and mediocre performance. **AMDVLK 2024.Q1.3** or newer recommended for `VK_EXT_graphics_pipeline_library` support. RX 5000 series or newer GPU required.
+- **AMDVLK**: Generally good compatibility and mediocre performance. Version **2024.Q1.3** or newer recommended for `VK_EXT_graphics_pipeline_library` support. RX 5000 series or newer GPU required.
 - **AMDGPU-PRO**: Mediocre compatibility and mediocre performance. In specific games, performance may be better than on other drivers on some GPUs. RX 5000 series or newer GPU required.
 
 **We do not provide first-party support for Android or mobile graphics drivers.**
