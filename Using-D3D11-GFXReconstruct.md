@@ -1,22 +1,17 @@
 ### Get GFXReconstruct with D3D11 support
-Sadly D3D11 support isn't merged yet and CI (build expired) only builds 64Bit versions.
-
 The PR in question:
 https://github.com/LunarG/gfxreconstruct/pull/1267
 
 Issue about getting support merged: https://github.com/LunarG/gfxreconstruct/issues/1393
 
-So here is a backup from the CI build. The dlls of interest for capturing D3D11 are inside the `d3d12_capture` folder.
+Sadly D3D11 support isn't merged yet and the original CI build expired.
+So here is a backup from the PR via a CI built release. 
+The dlls of interest for capturing D3D11 are inside the `d3d12_capture` folder of the corresponding zip archive.
 
-There is also a 32Bit build that @Riesi did from the PR.
+- 64 Bit: `gfxreconstruct-v-d3d11-windows-x64-msvc.zip`
+- 32 Bit: `gfxreconstruct-v-d3d11-windows-x86-msvc.zip`
 
-Builds: https://github.com/Riesi/gfxreconstruct/releases/tag/v-d3d11
-
-Path to the capture DLLs:
-- `build/layer/d3d11/Release/d3d11.dll`
-- `build/layer/d3d12/Release/d3d12.dll` 
-- `build/layer/d3d12_capture/Release/d3d12_capture.dll` 
-- `build/layer/dxgi/Release/dxgi.dll` 
+https://github.com/Riesi/gfxreconstruct/releases/tag/v-d3d11
 
 ### How to capture
 Determine if the app is 32 or 64Bit and set the dll overrides (`d3d11`, `d3d12`, `dxgi`) as shown in:
