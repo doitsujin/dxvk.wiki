@@ -8,16 +8,15 @@ Issue about getting support merged: https://github.com/LunarG/gfxreconstruct/iss
 
 So here is a backup from the CI build. The dlls of interest for capturing D3D11 are inside the `d3d12_capture` folder.
 
-64 Bit: https://drive.google.com/file/d/1VFKAuebYzoIHfgR_WGR3MnC-_cfY51s8/view?usp=sharing
+There is also a 32Bit build that @Riesi did from the PR.
 
-Here also a 32Bit build that I did from the PR.
+Builds: https://github.com/Riesi/gfxreconstruct/releases/tag/v-d3d11
+
 Path to the capture DLLs:
 - `build/layer/d3d11/Release/d3d11.dll`
 - `build/layer/d3d12/Release/d3d12.dll` 
 - `build/layer/d3d12_capture/Release/d3d12_capture.dll` 
 - `build/layer/dxgi/Release/dxgi.dll` 
-
-32 Bit: https://drive.google.com/file/d/1xb5Ci1wNAxu9AOxXhEj93m3Jm7h7s5Px/view?usp=sharing
 
 ### How to capture
 Determine if the app is 32 or 64Bit and set the dll overrides (`d3d11`, `d3d12`, `dxgi`) as shown in:
