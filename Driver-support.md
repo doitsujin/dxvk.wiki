@@ -24,12 +24,13 @@ The following extensions are not required, but can lead to a better gameplay exp
 - `VK_EXT_graphics_pipeline_library`: Used to reduce shader compilation stutter.
   - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
 - `VK_EXT_shader_module_identifier`: Further improvements when graphics pipeline libraries are supported, especially in 32-bit games.
-- `VK_EXT_extended_dynamic_state3`: May further reduce memory use and stutter when graphics pipeline libraries are supported.
+- `VK_EXT_extended_dynamic_state3`: May further reduce stutter when graphics pipeline libraries are supported.
 
 ### Other drivers
 While not directly supported, the following drivers may work:
 - **AMDVLK**: Generally good compatibility and performance. Version **2024.Q1.3** or newer recommended for `VK_EXT_graphics_pipeline_library` support. RX 5000 series or newer GPU required.
 - **AMDGPU-PRO**: Mediocre compatibility and performance. In specific games, performance may be better than on other drivers on some GPUs. RX 5000 series or newer GPU required.
+- **NVK**: As of version **24.1**, many games are expected to run, but performance may be low in more demanding titles.
 
 **We do not provide first-party support for Android or mobile graphics drivers.**
 
