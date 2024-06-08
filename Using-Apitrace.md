@@ -19,10 +19,10 @@ And if it's **64-bit**, you will get this instead:
 * Download prebuilt apitrace files:
 
 If the game is **32-bit**
->https://github.com/apitrace/apitrace/releases/download/11.1/apitrace-11.1-win32.7z
+>https://github.com/apitrace/apitrace/releases/download/12.0/apitrace-12.0-win32.7z
 
 And if it's **64-bit**
->https://github.com/apitrace/apitrace/releases/download/11.1/apitrace-11.1-win64.7z
+>https://github.com/apitrace/apitrace/releases/download/12.0/apitrace-12.0-win64.7z
 
 * Extract the archive. 
 * Now you have to copy the appropriate `d3d9.dll`, `d3d11.dll`, `dxgi.dll` and `dxgitrace.dll` files.
@@ -55,10 +55,10 @@ If you see older Windows versions in that menu, like "Windows 98", then the game
 * Download prebuilt apitrace files:
 
 If the game is **32-bit**
->https://github.com/apitrace/apitrace/releases/download/11.1/apitrace-11.1-win32.7z
+>https://github.com/apitrace/apitrace/releases/download/12.0/apitrace-12.0-win32.7z
 
 And if it's **64-bit**
->https://github.com/apitrace/apitrace/releases/download/11.1/apitrace-11.1-win64.7z
+>https://github.com/apitrace/apitrace/releases/download/12.0/apitrace-12.0-win64.7z
 
 * Extract the archive. 
 * Now you have to copy the appropriate `d3d9.dll`, `d3d11.dll`, `dxgi.dll` and `dxgitrace.dll` files.
