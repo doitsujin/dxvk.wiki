@@ -6,6 +6,8 @@ Some games fail to load all required DXVK DLLs even when they are correctly plac
 
 Similarly, some games will refuse to run with DXVK DLLs even if it could theoretically work. This commonly affects games with anti-cheat systems, such as Genshin Impact.
 
+It is possible to work around games loading the wrong DLL by [enabling `DevOverride` in the registry](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-redirection). However, every Registry modification has a certain risk to break your system associated with it and this is a feature meant for developers. Only enable it at your own risk if you know what you're doing.
+
 **Note:** Make sure to use the 32-bit DLLs for 32-bit games. Windows applications will never load DLLs of the wrong architecture.
 
 **Note: DO NOT** replace Windows DLLs in `System32` or `SysWOW64` with DXVK's. This **will** break your Windows install.
