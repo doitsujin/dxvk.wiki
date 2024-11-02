@@ -8,14 +8,15 @@ The following Linux drivers are supported:
 
 | Driver      | Required version | Recommended version |
 |-------------|------------------|---------------------|
-| AMD (RADV)  | 22.0             | **23.1**            |
-| Nvidia      | 510.47.03        | **520.56.06**       |
-| Intel (ANV) | 22.0             | **23.2**            |
+| AMD (RADV)  | 22.0             | **24.0**            |
+| Nvidia      | 510.47.03        | **560.28.03**       |
+| Intel (ANV) | 22.0             | **24.0**            |
 
 **Note:** Nvidia's Kepler architecture (most GTX 600 / 700 series) is no longer supported. Please use DXVK 1.10.3 in combination with these cards.
 
 ### Required Vulkan extensions
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
+- `VK_KHR_maintenance5`: DXVK 2.5 relies on certain guarantees made by this extenison which may not hold true otherwise.
 - `VK_EXT_robustness2`: DXVK will not run without this extension. The `nullDescriptor` and `robustBufferAccess2` features are required.
 - `VK_EXT_transform_feedback`: Required for D3D10 and D3D11 support.
 
@@ -23,6 +24,7 @@ The following extensions are required for correct operation. All drivers listed 
 The following extensions are not required, but can lead to a better gameplay experience.
 - `VK_EXT_graphics_pipeline_library`: Used to reduce shader compilation stutter.
   - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
+- `VK_EXT_memory_budget`: Helps memory management be aware of driver-internal allocations as well as VRAM requirements of external apps.
 - `VK_EXT_shader_module_identifier`: Further improvements when graphics pipeline libraries are supported, especially in 32-bit games.
 - `VK_EXT_extended_dynamic_state3`: May further reduce stutter when graphics pipeline libraries are supported.
 
