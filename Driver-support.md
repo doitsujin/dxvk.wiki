@@ -9,7 +9,7 @@ The following Linux drivers are supported:
 | Driver      | Required version | Recommended version |
 |-------------|------------------|---------------------|
 | AMD (RADV)  | 24.0             | **24.0**            |
-| Nvidia      | 510.47.03        | **560.35.03**       |
+| Nvidia      | 535.183.01       | **560.35.03**       |
 | Intel (ANV) | 24.0             | **24.0**            |
 
 **Note:** Nvidia's Kepler architecture (most GTX 600 / 700 series) is no longer supported. Please use DXVK 1.10.3 in combination with these cards.
