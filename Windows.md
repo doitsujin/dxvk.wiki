@@ -1,6 +1,15 @@
 ## Common issues
 While using DXVK on Windows may generally work, especially on a clean and well-maintained Windows install, we **do not support it** officially. Many issues with running DXVK on Windows are outside of our control and cannot be fixed within DXVK.
 
+### Full-screen issues
+DXVK will by default prevent the Vulkan driver from entering full-screen exclusive mode, which is necessary for a number of games to work and also allows users to tab out. However, this comes with a number of drawbacks:
+- Variable refresh rate may not work.
+- HDR may not work properly.
+- Performance may be degraded, especially on multi-monitor systems.
+- Frame latency may be higher.
+
+In order to enable full-screen exclusive, set `dxvk.allowFse` via a [configuration file](https://github.com/doitsujin/dxvk/wiki/Configuration).
+
 ### DLL loading issues
 Some games fail to load all required DXVK DLLs even when they are correctly placed next to the game's executable. Applicatons **may** choose to only load DLLs from the system's `System32` directory rather than the exxecutable path, in which case the game will either crash or continue using the native D3D implementation. A common scenario that causes a crash is when the game loads `dxgi.dll` from `System32`, but then uses the `d3d11.dll` provided by DXVK.
 
