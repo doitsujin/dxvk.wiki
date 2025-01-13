@@ -2,7 +2,7 @@
 While using DXVK on Windows may generally work, especially on a clean and well-maintained Windows install, we **do not support it** officially. Many issues with running DXVK on Windows are outside of our control and cannot be fixed within DXVK.
 
 ### Full-screen issues
-DXVK will by default prevent the Vulkan driver from entering full-screen exclusive mode, which is necessary for a number of games to work and also allows users to tab out. However, this comes with a number of drawbacks:
+DXVK will by default prevent the Vulkan driver from entering full-screen exclusive mode, which is necessary for a number of games to work and also allows users to tab out. However, depending on your setup and graphics driver, this may come with a number of drawbacks:
 - Variable refresh rate may not work.
 - HDR may not work properly.
 - Performance may be degraded, especially on multi-monitor systems.
