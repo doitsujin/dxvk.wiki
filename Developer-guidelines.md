@@ -1,12 +1,13 @@
 This page describes the behaviour of DXVK in various D3D11 workloads, and may be useful for developers targeting the Steam Deck. In general, most IHV recommendations and good practices apply to our implementation as well, but performance characteristics may differ in practice.
 
-Note that this page is written for DXVK 2.0 and later. Older versions may behave differently.
+Note that this page is written for DXVK 2.5 and later. Older versions may behave differently.
 
 ## Shaders
 **Do:**
 - Compile all shaders (as in, calling `ID3D11Device::Create*Shader`) that will be used during gameplay during loading screens or in the game menu. DXVK will start creating Vulkan pipeline libraries or complete Vulkan pipelines in the background.
 - Prefer `StructuredBuffer<...>` and `RWStructuredBuffer<...>` over typed buffer views when format conversion is not needed. Structured buffers are more efficient in our implementation, and easier for Vulkan drivers to optimize.
 - Calling `ID3D11Device::Create*Shader` from one single thread is usually sufficient. DXVK will perform the time-consuming parts of shader compilation on dedicated worker threads.
+- Prefer compute shaders over full-screen triangles for post-processing whenever possible. This can reduce CPU overhead and allows commands that have no data dependencies to execute in parallel on the GPU.
 
 **Avoid:**
 - Do not compile shaders "on demand", i.e. just before they are first used in a draw. Doing so **will** cause stutter that is more severe than on native D3D11 drivers.
@@ -30,13 +31,13 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 - For mapped resources created with `D3D11_USAGE_DYNAMIC`, always write full cache lines for optimal CPU performance. DXVK will generally allocate these resources in host-visible video memory, especially on systems with Resizeable BAR enabled.
 
 **Avoid:**
-- Do not use large textures with `D3D11_USAGE_DYNAMIC` and non-zero bind flags. Partial writes to such resources are inefficient on our implementation.
-  - Prefer `UpdateSubresource` for texure updates.
-  - Textueres with no bind flags as well as `D3D11_USAGE_STAGING` resources are unaffected by this.
+- Do not use large textures with `D3D11_USAGE_DYNAMIC` and non-zero bind flags. Both GPU and CPU access to these resources will be inefficient.
+  - Prefer `D3D11_USAGE_DEFAULT` textures and use `UpdateSubresource` for updates.
+  - Textures with no bind flags as well as `D3D11_USAGE_STAGING` resources are unaffected by this.
 - Avoid mapping textures with `D3D11_USAGE_DEFAULT`.
   - We either use staging buffers or linear images to implement this, both of which have drawbacks.
   - Prefer `UpdateSubresource` for texure updates.
-  - Prefer a `D3D11_USAGE_STAGING` resource for readbacks.
+  - Prefer a separate `D3D11_USAGE_STAGING` resource for CPU read-back.
 - Do not create textures with `DXGI_FORMAT_R32G32B32_*`. Vulkan driver support for these formats is limited.
   **Note:** This does *not* apply to using these formats for vertex buffers or buffer views.
 - Avoid `MAP_WRITE` on staging resources that are still in use by the GPU. DXVK will try to avoid stalls, but this comes at the cost of both CPU performance and memory usage.
@@ -53,6 +54,10 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
   ...
   context->Draw(...);
   ```
+- Resolve multisampled render targets immediately after the render pass, not later.
+  - This opens the door for more efficient multisampling on tiling GPUs.
+  - Also consider calling `DiscardView` on any render target or depth buffer whose contents are no longer needed immediately after rendering. If done correctly, tiling GPUs can skip writing out image contents to memory.
+  - Custom resolves are unaffected by this, only `ResolveSubresource` can be optimized. Desktop GPUs are unaffected.
 - Use `GenerateMips` rather than a custom render pass to generate mip maps if linear filtering is sufficient for your application.
 - When using indirect draws with no state changes in between, keep the stride between multiple draw arguments consistent:
   - For `DrawIndexedInstancedIndirect`, consecutive draw arguments should be 20 bytes apart.
