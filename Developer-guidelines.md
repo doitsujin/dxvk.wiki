@@ -97,7 +97,7 @@ Note that this page is written for DXVK 2.0 and later. Older versions may behave
 - Set the `RestoreContextState` parameter to `FALSE` in both `ExecuteCommandList` and `FinishCommandList`.
 
 **Avoid:**
-- Do not execute the same `ID3D11CommandList` multiple times per frame. DXVK does not support this by default.
+- Do not execute the same `ID3D11CommandList` multiple times per frame. By default, DXVK assumes that command lists are submitted once in order to avoid memory leaks in games that keep command list objects alive indefinitely.
 
 ## Swap chains
 **Do:**
