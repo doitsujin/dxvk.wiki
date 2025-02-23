@@ -11,7 +11,7 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 
 **Avoid:**
 - Do not compile shaders "on demand", i.e. just before they are first used in a draw. Doing so **will** cause stutter that is more severe than on native D3D11 drivers.
-- Do not use stream output. DXVK supports this feature, but it is usually less efficient than compute shaders on modern hardware.
+- Do not use stream output. DXVK supports this feature, but it is significantly less efficient than compute shaders on our implementation.
 - Do not use class linkage. DXVK does not support this feature.
 - In shader code, avoid unrolling loops. Excessive unrolling increases compile times and makes it harder for Vulkan drivers to optimize.
 
