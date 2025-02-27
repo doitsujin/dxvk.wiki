@@ -16,8 +16,12 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 - In shader code, avoid unrolling large loops or loops with high iteration counts. Excessive unrolling increases compile times and makes it harder for Vulkan drivers to optimize.
 
 ## Constant buffers
+**Do:**
 - Use `*SetConstantBuffers1` to bind sub-ranges of a larger constant buffer. This is by far the fastest path on our implementation. Ideally, only map the buffer with `MAP_WRITE_DISCARD` a few times per frame and write as much data as possible at once, but if that is not viable, using `MAP_WRITE_NO_OVERWRITE` between draws is still good.
 - When updating constant buffers, `MAP_WRITE_DISCARD` and `UpdateSubresource` have similar performance characteristics if the entire buffer is written in both cases.
+
+**Avoid:**
+- Do not update parts of a buffer via `UpdateSubresource` between draws if that buffer has been used in previous draws. This *will* cause unwanted GPU synchronization.
 
 ## Resources
 **Do:**
