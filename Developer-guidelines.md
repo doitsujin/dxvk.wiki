@@ -20,9 +20,6 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 - Use `*SetConstantBuffers1` to bind sub-ranges of a larger constant buffer. This is by far the fastest path on our implementation. Ideally, only map the buffer with `MAP_WRITE_DISCARD` a few times per frame and write as much data as possible at once, but if that is not viable, using `MAP_WRITE_NO_OVERWRITE` between draws is still good.
 - When updating constant buffers, `MAP_WRITE_DISCARD` and `UpdateSubresource` have similar performance characteristics if the entire buffer is written in both cases.
 
-**Avoid:**
-- Do not update parts of a buffer via `UpdateSubresource` between draws if that buffer has been used in previous draws. This *will* cause unwanted GPU synchronization.
-
 ## Resources
 **Do:**
 - Prefer strongly typed image formats for render targets and other high-bandwidth images. Using `_TYPELESS` formats may negatively affect GPU performance, especially if `D3D11_BIND_UNORDERED_ACCESS` is set.
