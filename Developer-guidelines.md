@@ -4,7 +4,7 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 
 ## Shaders
 - Compile all shaders (as in, calling `ID3D11Device::Create*Shader`) that will be used during gameplay during loading screens or in the game menu. DXVK will start creating Vulkan pipeline libraries or complete Vulkan pipelines in the background.
-  - Compiling shaders "on demand", i.e. just before they are first used in a draw, **will** cause stutters that are more severe than on native D3D11 drivers.
+  Compiling shaders "on demand", i.e. just before they are first used in a draw, **will** cause stutters that are more severe than on native D3D11 drivers.
 - Prefer `StructuredBuffer<...>` and `RWStructuredBuffer<...>` over typed buffer views when format conversion is not strictly required. Structured buffers are more efficient in our implementation, and allow Vulkan drivers to use more efficient memory access instructions.
 - Calling `ID3D11Device::Create*Shader` from one single thread is usually sufficient. DXVK will perform the time-consuming parts of shader compilation on dedicated worker threads.
 - Prefer compute shaders over full-screen triangles for post-processing whenever possible. This allows commands that have no data dependencies to overlap execution on the GPU.
