@@ -13,6 +13,7 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 - In shader code, avoid unrolling large loops or loops with high iteration counts. Excessive unrolling increases compile times and makes it harder for Vulkan drivers to optimize.
 
 ## Resource management
+- Prefer initializing read-only resources during creation via `D3D11_SUBRESOURCE_DATA` rather than using `UpdateSubresource` after creation. This may avoid a redundant clear and allows us to execute the upload on a dedicated transfer queue.
 - Respect the amount of video memory available on the device, within reason. Performance **will** suffer when the VRAM budget is exhausted.
   - Ideally, use `IDXGIAdapter3::QueryVideoMemoryInfo` to query the available memory budget, as this will also account for driver-internal allocations and system software.
   - DXVK will defragment its internal memory allocations under memory pressure, but currently does not migrate resources in or out of VRAM.
@@ -20,7 +21,6 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 
 ### Textures
 - Prefer strongly typed image formats for render targets and other high-bandwidth images. Using `_TYPELESS` formats may negatively affect GPU performance on some hardware, especially if `D3D11_BIND_UNORDERED_ACCESS` is set.
-- Prefer initializing read-only textures during creation via `D3D11_SUBRESOURCE_DATA` rather than using `UpdateSubresource` after creation. This may avoid a redundant clear and allows us to execute the upload on a dedicated transfer or compute queue.
 - When updating multiple different regions of the same image subresource via `UpdateSubresource` or `CopySubresourceRegion`, e.g. for virtual texturing, it is optimal for the region size to be a power of two, and the offset to be a multiple of the given size.
   - DXVK uses Morton codes to track hazards in image copies, which may cause over-synchronization in some cases.
   - As an example, when updating three 64x64 blocks of a larger texture atlas at offsets (64,128), (64,192) and (192,320), all updates can be processed in parallel, but when updating two 64x64 blocks at e.g. (8,1) and (80,5), DXVK will insert a barrier even though the two regions do not overlap in memory.
