@@ -82,7 +82,7 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 - Use Deferred Contexts for multithreaded rendering if your application is otherwise bound by its own rendering thread.
 - Keep the number of `ID3D11CommandList` objects used in a frame reasonably small (~a few dozen), and record at least 50-100 draws into each command list.
   - `ExecuteCommandLists` itself is very cheap since our implementation forwards pre-processed commands to a background worker.
-- Start executing command lists early within a frame in order to maintain high GPU utilization and to reduce overall render latency.
+- Start executing command lists early within a frame in order to keep overall render latency low.
 - Release `ID3D11CommandList` objects immediately after `ExecuteCommandList` so that resources held by those command lists can be released early.
   **Note:** This is especially important when uploading large amounts of data via `UpdateSubresource`.
 - Set the `RestoreContextState` parameter to `FALSE` in both `ExecuteCommandList` and `FinishCommandList`.
