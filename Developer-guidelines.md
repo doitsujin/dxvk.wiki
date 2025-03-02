@@ -98,6 +98,8 @@ While partially supported in Proton, it is recommended to avoid relying on vendo
 - Some features, such as shader intrinsics, are unsupported.
 - Vendor extensions do not work **at all** when using DXVK on Windows, or on non-AMD/Nvidia GPUs, e.g. on ARM systems.
 
+**Important:** Be robust against failures when loading and initializing vendor libraries, as well as error returns when using any given feature from these libraries. The Proton implementations of these libraries are *not* feature-complete.
+
 ### UAV overlap
 DXVK tracks resource access at a subresource granularity for images, and at a byte range granularity for buffers. If two dispatches have the same set of UAVs bound, or otherwise use UAVs that access overlapping memory regions, D3D11 requires us to assume a data dependency and insert a barrier.
 
