@@ -87,6 +87,7 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
   **Note:** This is especially important when uploading large amounts of data via `UpdateSubresource`.
 - Set the `RestoreContextState` parameter to `FALSE` in both `ExecuteCommandList` and `FinishCommandList`.
   Fully restoring context state is expensive on the CPU and may pessimize resource lifetime tracking.
+- DXVK will expose native command list support by default, regardless of the GPU vendor. Use the appropriate `D3D11_FEATURE_THREADING` query to determine support rather than making assumptions based on vendor IDs.
 
 ## Swap chains
 - Use [waitable swap chains](https://learn.microsoft.com/en-us/windows/uwp/gaming/reduce-latency-with-dxgi-1-3-swap-chains) in order to control frame pacing. As of DXVK 2.3, this is expected to yield the best results on platforms that properly implement `VK_KHR_present_wait`.
