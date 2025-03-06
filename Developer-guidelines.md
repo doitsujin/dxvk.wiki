@@ -120,3 +120,6 @@ Inside a UAV overlap region, DXVK will **not** insert a barrier between draws or
 - None of the SRVs (or read-only UAVs) used in the current draw or dispatch were written by any prior draw or dispatch.
 
 Calls to `ClearUnorderedAccessView` and any other copy or clear command are always synchronized with overlapping draws and dispatches, regardless of UAV overlap.
+
+## Debugging
+DXVK will by default not expose debug interfaces such as `ID3DUserDefinedAnnotation`. To enable this, run your application through RenderDoc and set the environment variable `DXVK_DEBUG=markers`.
