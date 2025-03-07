@@ -108,7 +108,8 @@ DXVK tracks resource access at a subresource granularity for images, and at a by
 In some cases, this can be avoided:
 - For buffers, if the exact buffer region written by any given draw or dispatch is known up front, bind *only* that region as a UAV rather than using an offset into a larger view. Otherwise, DXVK cannot prove that writes will not overlap.
 - If all overlapping accesses are done via *the same* atomic operation, and the shader does not use the result of said operation, then the effect of executing commands out-of-order cannot be observed, and DXVK will not insert a barrier.
-  In HLSL terms, this works with `InterlockedAdd`, `And`, `Max`, `Min`, `Or`, and `Xor`, as well as storing a constant (only zero for typed UAVs).
+  In HLSL terms, this works with `InterlockedAdd`, `And`, `Max`, `Min`, `Or`, and `Xor`.
+- If all overlapping accesses write a constant. For typed UAVs, this only works if the constant is zero.
 
 In case your algorithms requires UAV overlap to be efficient, consider using DXVK's own extension interface, [ID3D11VkExtContext](https://github.com/doitsujin/dxvk/blob/c69dbc4490b178000bad86f07999046a448a6c66/src/d3d11/d3d11_interfaces.h#L120-L163).
 - This can be queried from any `ID3D11DeviceContext`.
