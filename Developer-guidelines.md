@@ -116,9 +116,9 @@ In case your algorithms requires UAV overlap to be efficient, consider using DXV
 - `BeginUAVOverlap` translates to `SetBarrierControl(D3D11_VK_BARRIER_CONTROL_IGNORE_WRITE_AFTER_WRITE)`
 - `EndUAVOverlap` translates to `SetBarrierControl(0)`
 
-Inside a UAV overlap region, DXVK will **not** insert a barrier between draws or dispatches if:
-- None of the UAVs written by the current draw or dispatch were used as an SRV (or read-only UAV) since the last barrier.
-- None of the SRVs (or read-only UAVs) used in the current draw or dispatch were written by any prior draw or dispatch.
+Inside a UAV overlap region, DXVK will **only** insert a barrier between draws or dispatches if:
+- Any SRV or read-only UAV in the current draw or dispatch has been written by a previous draw or dispatch, or
+- Any writable UAV in the current draw has been used as an SRV or read-only UAV in a previous draw or dispatch.
 
 Calls to `ClearUnorderedAccessView` and any other copy or clear command are always synchronized with overlapping draws and dispatches, regardless of UAV overlap.
 
