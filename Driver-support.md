@@ -9,19 +9,20 @@ The following Linux drivers are supported:
 | Driver      | Required version | Recommended version |
 |-------------|------------------|---------------------|
 | AMD (RADV)  | 24.0             | **24.0**            |
-| Nvidia      | 535.183.01       | **560.35.03**       |
+| Nvidia      | 550.54.14        | **560.35.03**       |
 | Intel (ANV) | 24.0             | **24.0**            |
 
 **Note:** Nvidia's Kepler architecture (most GTX 600 / 700 series) is no longer supported. Please use DXVK 1.10.3 in combination with these cards.
 
 ### Required Vulkan extensions
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
+- `VK_KHR_maintenance5`: DXVK 2.5 relies on certain guarantees made by this extenison which may not hold true otherwise.
 - `VK_EXT_robustness2`: DXVK will not run without this extension. The `nullDescriptor` and `robustBufferAccess2` features are required.
 - `VK_EXT_transform_feedback`: Required for D3D10 and D3D11 support.
 
 ### Optional Vulkan extensions
 The following extensions are not required, but can lead to a better gameplay experience.
-- `VK_KHR_maintenance5`: DXVK 2.5 relies on certain guarantees made by this extenison which may not hold true otherwise.
+- `VK_KHR_present_wait`: Required for proper frame latency control.
 - `VK_EXT_graphics_pipeline_library`: Used to reduce shader compilation stutter.
   - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
 - `VK_EXT_memory_budget`: Helps memory management be aware of driver-internal allocations as well as VRAM requirements of external apps.
@@ -32,7 +33,6 @@ The following extensions are not required, but can lead to a better gameplay exp
 ### Other drivers
 While not directly supported, the following drivers may work:
 - **AMDVLK**: Generally good compatibility and performance. Version **2024.Q1.3** or newer recommended for `VK_EXT_graphics_pipeline_library` support. RX 5000 series or newer GPU required.
-- **AMDGPU-PRO**: Mediocre compatibility and performance. In specific games, performance may be better than on other drivers on some GPUs. RX 5000 series or newer GPU required.
 - **NVK**: As of version **24.1**, many games are expected to run, but performance may be low in more demanding titles.
 
 **We do not provide first-party support for Android or mobile graphics drivers.**
