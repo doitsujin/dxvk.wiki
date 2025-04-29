@@ -1,4 +1,4 @@
-DXVK provides a Vulkan-based translation layer for D3D9, D3D10 and D3D11, which can be used on Linux with Wine.
+DXVK provides a Vulkan-based translation layer for D3D8, D3D9, D3D10 and D3D11, which can be used on Linux with Wine.
 
 ## Releases
 - The latest release can be found [here](https://github.com/doitsujin/dxvk/releases).
