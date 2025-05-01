@@ -2,7 +2,6 @@ DXVK provides a Vulkan-based translation layer for D3D8, D3D9, D3D10 and D3D11, 
 
 ## Releases
 - The latest release can be found [here](https://github.com/doitsujin/dxvk/releases).
-- The latest legacy release with relaxed driver requirements is version [**1.10.3**](https://github.com/doitsujin/dxvk/releases/tag/v1.10.3).
 - Up-to-date development builds can be found [here](https://github.com/doitsujin/dxvk/actions/workflows/artifacts.yml?query=branch%3Amaster).
 
 ## User info
