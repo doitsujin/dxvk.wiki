@@ -14,13 +14,15 @@ The following Linux drivers are supported:
 
 **Note:** Nvidia's Kepler architecture (most GTX 600 / 700 series) is no longer supported. Please use DXVK 1.10.3 in combination with these cards.
 
-### Required Vulkan extensions
+### Required Vulkan features
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
 - `VK_KHR_maintenance5`: DXVK 2.5 relies on certain guarantees made by this extenison which may not hold true otherwise.
 - `VK_EXT_robustness2`: DXVK will not run without this extension. The `nullDescriptor` and `robustBufferAccess2` features are required.
 - `VK_EXT_transform_feedback`: Required for D3D10 and D3D11 support.
 
-### Optional Vulkan extensions
+Drivers **must** expose at least 256 bytes of push constants, and support descriptor indexing.
+
+### Optional Vulkan features
 The following extensions are not required, but can lead to a better gameplay experience.
 - `VK_KHR_present_wait`: Required for proper frame latency control.
 - `VK_EXT_graphics_pipeline_library`: Used to reduce shader compilation stutter.
