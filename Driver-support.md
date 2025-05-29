@@ -1,4 +1,4 @@
-## DXVK (next release)
+## DXVK 2.7
 
 DXVK requires a **Vulkan 1.3** capable driver, as well as **Wine 7.1** or newer for winevulkan support.
 
