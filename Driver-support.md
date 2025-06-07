@@ -25,6 +25,7 @@ Drivers **must** expose at least 256 bytes of push constants, and support descri
 ### Optional Vulkan features
 The following extensions are not required, but can lead to a better gameplay experience.
 - `VK_KHR_present_wait`: Required for proper frame latency control.
+- `VK_EXT_descriptor_buffer`: Used for a more efficient resource binding model.
 - `VK_EXT_graphics_pipeline_library`: Used to reduce shader compilation stutter.
   - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
 - `VK_EXT_memory_budget`: Helps memory management be aware of driver-internal allocations as well as VRAM requirements of external apps.
