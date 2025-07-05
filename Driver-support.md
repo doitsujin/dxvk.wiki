@@ -1,6 +1,6 @@
 ## DXVK 2.7
 
-DXVK requires a **Vulkan 1.3** capable driver, as well as **Wine 7.1** or newer for winevulkan support.
+A compatible driver must support **Vulkan 1.3** and fulfill the requirements mentioned in the [Required Vulkan features](https://github.com/doitsujin/dxvk/wiki/Driver-support/_edit#required-vulkan-features) section. **Wine 8.14** or newer is needed for winevulkan support.
 
 In general, please try to keep your graphics drivers up to date as possible, and use at least the latest stable version available for your operating system and your hardware. The table below lists the minimum required versions to run DXVK, as well as versions that provide additional feature support or performance in the **recommended** column. 
 
@@ -16,7 +16,7 @@ The following Linux drivers are supported:
 
 ### Required Vulkan features
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
-- `VK_KHR_maintenance5`: DXVK 2.5 relies on certain guarantees made by this extenison which may not hold true otherwise.
+- `VK_KHR_maintenance5`: DXVK 2.7 relies on certain guarantees made by this extenison which may not hold true otherwise.
 - `VK_EXT_robustness2`: DXVK will not run without this extension. The `nullDescriptor` and `robustBufferAccess2` features are required.
 - `VK_EXT_transform_feedback`: Required for D3D10 and D3D11 support.
 
