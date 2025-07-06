@@ -28,10 +28,10 @@ And if it's **64-bit**
 * Now you have to copy the appropriate `d3d8.dll`, `d3d9.dll`, `d3d11.dll`, `dxgi.dll` and `dxgitrace.dll` files.
 
 If the game is **32-bit**, choose the files located in 
->apitrace-msvc/**x86**/lib/wrappers
+>apitrace-13.0-win32/lib/wrappers
 
 And if it's **64-bit**, choose the file located in
->apitrace-msvc/**x64**/lib/wrappers
+>apitrace-13.0-win64/lib/wrappers
 * Now copy those DLL files into **the same folder as the game's .EXE**.
 * Before the next step, make sure you disable or get rid of DXVK files first, as it's preferred that you use WineD3D to make an apitrace.
 * Launch the game and try to reproduce your issue as fast as possible, then exit the game after that (using ALT+F4 is fine).
