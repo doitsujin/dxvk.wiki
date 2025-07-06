@@ -55,19 +55,19 @@ If you see older Windows versions in that menu, like "Windows 98", then the game
 * Download prebuilt apitrace files:
 
 If the game is **32-bit**
->https://github.com/apitrace/apitrace/releases/download/12.0/apitrace-12.0-win32.7z
+>https://github.com/apitrace/apitrace/releases/download/13.0/apitrace-13.0-win32.7z
 
 And if it's **64-bit**
->https://github.com/apitrace/apitrace/releases/download/12.0/apitrace-12.0-win64.7z
+>https://github.com/apitrace/apitrace/releases/download/13.0/apitrace-13.0-win64.7z
 
 * Extract the archive. 
 * Now you have to copy the appropriate `d3d9.dll`, `d3d11.dll`, `dxgi.dll` and `dxgitrace.dll` files.
 
 If the game is **32-bit**, choose the files located in 
->apitrace-msvc/**x86**/lib/wrappers
+>apitrace-13.0-win32/lib/wrappers
 
 And if it's **64-bit**, choose the file located in
->apitrace-msvc/**x64**/lib/wrappers
+>apitrace-13.0-win64/lib/wrappers
 * Now copy those DLL files into **the same folder as the game's .EXE**.
 * Launch the game and try to reproduce your issue as fast as possible, then exit the game after that (using ALT+F4 is fine).
 * The .trace file should be located on your Desktop.
