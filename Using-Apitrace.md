@@ -69,7 +69,9 @@ If the game is **32-bit**, choose the files located in
 And if it's **64-bit**, choose the file located in
 >apitrace-13.0-win64/lib/wrappers
 * Now copy those DLL files into **the same folder as the game's .EXE**.
-* Launch the game and try to reproduce your issue as fast as possible, then exit the game after that (using ALT+F4 is fine).
+* Launch the game and do what you usually do to reproduce your issue when using dxvk as fast as possible, then exit the game after that (using ALT+F4 is fine).
+
+**Note:** Using apitrace in this way on Windows will not utilize dxvk and so it is expected that the issue won't show. We will later replay the trace file locally with dxvk to hopefully reproduce then.
 * The .trace file should be located on your Desktop.
 * Locate the .trace file. If you've done everything correctly, you can usually find it on your desktop.
 The file should have the size of at least a few hundred megabytes (or at least one hundred or so if the game is very simple), quite often it's a few gigabytes.
