@@ -25,7 +25,6 @@ DXVK supports the following optional features, provided that the Vulkan driver a
 
 ### Unsupported features:
 The following core API features are unsupported:
-- **Class linkage**. Compiling shaders that rely on this feature will fail.
 - **Predication**. Calls to SetPredication are ignored.
   - Support for predicated draws and dispatches may be implemented in the future, other operations will remain unsupported.
   - Prefer using indirect draws or dispatches instead.
