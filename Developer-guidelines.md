@@ -9,7 +9,7 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 - Calling `ID3D11Device::Create*Shader` from one single thread is usually sufficient. DXVK will perform the time-consuming parts of shader compilation on dedicated worker threads.
 - Prefer compute shaders over full-screen triangles for post-processing whenever possible. This allows commands that have no data dependencies to overlap execution on the GPU.
 - Avoid stream output. DXVK supports this feature, but it is significantly less efficient than compute shaders on our implementation and will lead to under-utilization of the GPU.
-- Do not use class linkage. DXVK does not support this feature.
+- Avoid using shader interfaces with dynamic class linkage. DXVK's implementation is inefficient.
 - In shader code, avoid unrolling large loops or loops with high iteration counts. Excessive unrolling increases compile times and makes it harder for Vulkan drivers to optimize.
 
 ## Resource management
