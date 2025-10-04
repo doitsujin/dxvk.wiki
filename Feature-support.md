@@ -34,11 +34,6 @@ The following core API features are unsupported:
 - **Video APIs**. These are generally not supported.
   - There is rudimentary support for `ID3D11VideoContext::VideoProcessorBlt`, and related functionality required for setup.
 
-The following **optional** features are unsupported:
-- **Minimum precision**.
-  - Shader instruction hits to use relaxed precision for certain instructions are ignored.
-    Since DXBC does not natively support 16-bit types, this cannot be supported without a better compiler infrastructure.
-
 The code that determines D3D11 feature support can be found [here](https://github.com/doitsujin/dxvk/blob/master/src/d3d11/d3d11_features.cpp).
 
 ### Shared resources
