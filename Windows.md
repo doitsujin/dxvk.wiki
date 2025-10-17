@@ -27,6 +27,7 @@ Third-party software that interacts with D3D11 and/or Vulkan at the API level wi
 - The **Nvidia GeForce Experience** overlay
 - The RivaTuner Statistics Server overlay
 - Open Broadcaster Software recording
+- Bandicam
 - Certain game mods (e.g. FiveM)
 
 While any of these **may** work with DXVK, please disable any potentially problematic software when running into issues.
