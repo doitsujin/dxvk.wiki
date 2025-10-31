@@ -1,4 +1,4 @@
-## DXVK 2.7
+## DXVK 2.7 and later
 
 A compatible driver must support **Vulkan 1.3** and fulfill the requirements mentioned in the [Required Vulkan features](https://github.com/doitsujin/dxvk/wiki/Driver-support/#required-vulkan-features) section. **Wine 8.14** or newer is needed for winevulkan support.
 
@@ -6,17 +6,19 @@ In general, please try to keep your graphics drivers up to date as possible, and
 
 The following Linux drivers are supported:
 
-| Driver      | Required version | Recommended version |
-|-------------|------------------|---------------------|
-| AMD (RADV)  | 25.0             | **25.1**            |
-| Nvidia      | 550.54.14        | **575.51.02**       |
-| Intel (ANV) | 25.0             | **25.1**            |
+| Driver         | Required version | Recommended version |
+|----------------|------------------|---------------------|
+| AMD (RADV)     | 25.0             | **25.1**            |
+| Nvidia (prop.) | 550.54.14        | **575.51.02**       |
+| Nvidia (NVK)   | 25.0             | See below           |
+| Intel (ANV)    | 25.0             | **25.1**            |
 
-**Note:** Nvidia's Kepler architecture (most GTX 600 / 700 series) is no longer supported. Please use DXVK 1.10.3 in combination with these cards.
+**Note:** NVK is generally supported and expected to work, but performance is still not on par with the proprietary driver in many cases. Please use the latest version available for the best experience.
 
 ### Required Vulkan features
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
-- `VK_KHR_maintenance5`: DXVK 2.7 relies on certain guarantees made by this extenison which may not hold true otherwise.
+- `VK_KHR_maintenance5`: DXVK relies on certain guarantees made by this extenison which may not hold true otherwise.
+- `VK_KHR_maintenance6`: Required for null index buffer functionality.
 - `VK_EXT_robustness2`: DXVK will not run without this extension. The `nullDescriptor` and `robustBufferAccess2` features are required.
 - `VK_EXT_transform_feedback`: Required for D3D10 and D3D11 support.
 
@@ -32,11 +34,6 @@ The following extensions are not required, but can lead to a better gameplay exp
 - `VK_EXT_shader_module_identifier`: Further improvements when graphics pipeline libraries are supported, especially in 32-bit games.
 - `VK_EXT_extended_dynamic_state3`: May further reduce stutter when graphics pipeline libraries are supported.
 - `VK_EXT_swapchain_maintenance1`: Needed for correctness, and fixes performance issues in games that frequently toggle Vsync.
-
-### Other drivers
-While not directly supported, the following drivers may work:
-- **AMDVLK**: Generally good compatibility and performance. Version **2024.Q1.3** or newer recommended for `VK_EXT_graphics_pipeline_library` support. RX 5000 series or newer GPU required.
-- **NVK**: As of version **25.0**, most games are expected to run, but performance is expected to be poor in demanding games.
 
 **We do not provide first-party support for Android or mobile graphics drivers.**
 
