@@ -17,13 +17,13 @@ The following Linux drivers are supported:
 
 ### Required Vulkan features
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
-- `VK_EXT_depth_clip_enable`: Required for correct depth buffer functionality.
-- `VK_KHR_maintenance5`: DXVK relies on certain guarantees made by this extenison which may not hold true otherwise.
-- `VK_KHR_maintenance6`: Required for null index buffer functionality.
-- `VK_EXT_robustness2`: DXVK will not run without this extension. The `nullDescriptor` and `robustBufferAccess2` features are required.
-- `VK_EXT_transform_feedback`: Required for D3D10 and D3D11 support.
+- `VK_EXT_depth_clip_enable`
+- `VK_KHR_maintenance5`
+- `VK_KHR_maintenance6`
+- `VK_EXT_robustness2`
+- `VK_EXT_transform_feedback`
 
-Drivers **must** expose at least 256 bytes of push constants, and support descriptor indexing.
+Drivers **must** expose at least 256 bytes of push constants and support descriptor indexing.
 
 ### Optional Vulkan features
 The following extensions are not required, but can lead to a better gameplay experience.
