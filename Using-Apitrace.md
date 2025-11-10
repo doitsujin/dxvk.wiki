@@ -36,7 +36,7 @@ Is usually fine for issues related to visuals and performance. This is the defau
 
 * Copy those DLL files into **the same folder as the game's .EXE**.
 
-Skip to [Common continued](https://github.com/Blisto91/dxvk/wiki/#Common-continued)
+Skip to [Common continued](https://github.com/doitsujin/dxvk/wiki/Using-Apitrace#Common-continued)
 
 ### With wined3d
 Is usually a better choice for crashes or other special cases when requested by a developer.
