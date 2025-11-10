@@ -1,6 +1,7 @@
-# Apitracing a game
+# Recording an apitrace 
 This guide in detail describes how to create an apitrace capture of a game, which can be very useful for debugging purposes.
 ## On Linux
+### Common
 * Check whether the game is 64-bit or 32-bit.
 
 To determine that on Linux, use `file` command in the terminal:
@@ -13,9 +14,6 @@ If the game is **32-bit**, you will see this in the output
 And if it's **64-bit**, you will get this instead:
 > PE32+ executable (GUI) x86-64, for MS Windows
 
-* Open `winecfg` and add a `native,builtin` override for `d3d9`, `d3d11` and `dxgi.dll`. Here's a GIF that showcases the process:
-
-![Peek 2020-04-09 17-32](https://user-images.githubusercontent.com/10602045/78906537-29951b00-7a88-11ea-8142-3681f1ba8af0.gif)
 * Download prebuilt apitrace files:
 
 If the game is **32-bit**
@@ -32,15 +30,43 @@ If the game is **32-bit**, choose the files located in
 
 And if it's **64-bit**, choose the file located in
 >apitrace-13.0-win64/lib/wrappers
-* Now copy those DLL files into **the same folder as the game's .EXE**.
-* Before the next step, make sure you disable or get rid of DXVK files first, as it's preferred that you use WineD3D to make an apitrace.
+
+### With dxvk
+Is usually fine for issues related to visuals and performance. This is the default for Proton or any Wine prefix with dxvk installed.
+
+* Copy those DLL files into **the same folder as the game's .EXE**.
+
+Skip to [Common continued](https://github.com/Blisto91/dxvk/wiki/#Common-continued)
+
+### With wined3d
+Is usually a better choice for crashes or other special cases when requested by a developer.
+
+* Copy those DLL files into **the same folder as the game's .EXE**.
+
+#### Using regular system Wine
+* Open `winecfg` and add a `native,builtin` override for `d3d8`, `d3d9`, `d3d11` and `dxgi.dll`. Expand the section below for a GIF that showcases the process.
+<details>
+  <summary>GIF showcase</summary>
+  
+![Peek 2020-04-09 17-32](https://user-images.githubusercontent.com/10602045/78906537-29951b00-7a88-11ea-8142-3681f1ba8af0.gif)
+</details>
+
+Alternatively when the game is launched through terminal `WINEDLLOVERRIDES="d3d8,d3d9,d3d11,dxgi=n,b"` can be inserted in front of the launch command.
+
+* Remove any dxvk files that has been installed in to the prefix.
+
+#### Using Proton through Steam
+* Locate the games Launch Options by right clicking the game in Steam and selecting Properties. Insert `PROTON_USE_WINED3D=1 WINEDLLOVERRIDES="d3d8,d3d9,d3d11,dxgi=n,b" %command%` and close the properties again
+
+### Common continued
+
 * Launch the game and try to reproduce your issue as fast as possible, then exit the game after that (using ALT+F4 is fine).
 * Locate the .trace file. If you've done everything correctly, in wine, you can usually find it in `/path/to/prefix/drive_c/users/USERNAME/Desktop`, where `/path/to/prefix` is the location of your Wine prefix and `USERNAME` is your username in the system.
 The file should have the size of at least a few hundred megabytes (or at least one hundred if the game is very simple), quite often it's a few gigabytes.
 If the size is way less than that (like a few bytes or kilobytes) and/or the game crashed during the tracing process, then it means it's is not really traceable, at least on Linux. Make sure you mention this.
-* Compress the .trace file by either utilizing `apitrace repack --brotli=2 <input>.trace <output>.trace` (can be done with the Linux version) or with an external tool in a common file format like `.tar.xz`. Then share it using a common file sharing service like Google Drive or Mega. **Don't** use Firefox Send and other temporary file sharing services, as the link to the file may expire before the person it was made for can download it.
+* Compress the .trace file with an external tool in a common file format like `.tar.xz`. Then share it using a common file sharing service like Google Drive or Mega. **Don't** use Firefox Send and other temporary file sharing services, as the link to the file may expire before the person it was made for can download it.
 
-Once you've successfully created an apitrace, you can delete the apitrace dll files from the game folder and set the dll overrides back to `n,b`.
+Once you've successfully created an apitrace, you can delete the apitrace dll files from the game folder and remove any added launch options.
 
 ## On Windows
 If you have access to Windows, it's best that you perform the tracing on it rather than on Linux.
@@ -76,7 +102,7 @@ And if it's **64-bit**, choose the file located in
 * Locate the .trace file. If you've done everything correctly, you can usually find it on your desktop.
 The file should have the size of at least a few hundred megabytes (or at least one hundred or so if the game is very simple), quite often it's a few gigabytes.
 If the size is way less than that (like a few bytes or kilobytes) and/or the game crashed during the tracing process, then it means it's is not really traceable, at least on Linux. Make sure you mention this.
-* Compress the .trace file by either utilizing `apitrace repack --brotli=2 <input>.trace <output>.trace` or with an external tool (like 7zip) in a common file format like `.zip`. Then share it using a common file sharing service like Google Drive or Mega. **Don't** use Firefox Send and other temporary file sharing services, as the link to the file may expire before the person it was made for can download it.
+* Compress the .trace file with an external tool (like 7zip) in a common file format like `.zip`. Then share it using a common file sharing service like Google Drive or Mega. **Don't** use Firefox Send and other temporary file sharing services, as the link to the file may expire before the person it was made for can download it.
 
 # Advanced capturing via hooking the game exe
 Some games don't load the apitrace DLLs from their working directory, so you can use apitrace to hook the graphics API you are interested in instead with the following command:
