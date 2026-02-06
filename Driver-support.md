@@ -35,6 +35,7 @@ The following extensions are not required, but can lead to a better gameplay exp
 - `VK_EXT_shader_module_identifier`: Further improvements when graphics pipeline libraries are supported, especially in 32-bit games.
 - `VK_EXT_extended_dynamic_state3`: May further reduce stutter when graphics pipeline libraries are supported.
 - `VK_EXT_swapchain_maintenance1`: Needed for correctness, and fixes performance issues in games that frequently toggle Vsync.
+- `VK_EXT_attachment_feedback_loop_layout`: Needed to avoid artifacts in certain D3D9 games.
 
 **We do not provide first-party support for Android or mobile graphics drivers.**
 
