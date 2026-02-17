@@ -16,8 +16,7 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 - Prefer initializing read-only resources during creation via `D3D11_SUBRESOURCE_DATA` rather than using `UpdateSubresource` after creation. This may avoid a redundant clear and allows us to execute the upload on a dedicated transfer queue.
 - Respect the amount of video memory available on the device, within reason. Performance **will** suffer when the VRAM budget is exhausted.
   - Ideally, use `IDXGIAdapter3::QueryVideoMemoryInfo` to query the available memory budget, as this will also account for driver-internal allocations and system software.
-  - DXVK will defragment its internal memory allocations under memory pressure, but currently does not migrate resources in or out of VRAM.
-    Vulkan drivers may page out allocations that contain render targets, which can lead to catastrophic performance issues on dedicated GPUs.
+  - DXVK will defragment its internal memory allocations under memory pressure and dynamically pages resources in or out of VRAM, however Vulkan memory management does not allow enough control to guarantee that any given resource is actually resident in VRAM. Oversubscribing VRAM can cause severe performance issues on discrete GPUs.
 
 ### Textures
 - Prefer strongly typed image formats for render targets and other high-bandwidth images. Using `_TYPELESS` formats may negatively affect GPU performance on some hardware, especially if `D3D11_BIND_UNORDERED_ACCESS` is set.
