@@ -28,13 +28,13 @@ Drivers **must** expose at least 256 bytes of push constants and support descrip
 ### Optional Vulkan features
 The following extensions are not required, but can lead to a better gameplay experience.
 - `VK_KHR_present_wait`: Required for proper frame latency control.
-- `VK_EXT_descriptor_buffer`: Used for a more efficient resource binding model.
+- `VK_EXT_descriptor_heap`: Used for a more efficient resource binding model.
 - `VK_EXT_graphics_pipeline_library`: Used to reduce shader compilation stutter.
   - Only used if the driver supports the `graphicsPipelineLibraryIndependentInterpolationDecoration` feature.
+- `VK_KHR_swapchain_maintenance1`: Needed for correctness, and fixes performance issues in games that frequently toggle Vsync.
 - `VK_EXT_memory_budget`: Helps memory management be aware of driver-internal allocations as well as VRAM requirements of external apps.
 - `VK_EXT_shader_module_identifier`: Further improvements when graphics pipeline libraries are supported, especially in 32-bit games.
 - `VK_EXT_extended_dynamic_state3`: May further reduce stutter when graphics pipeline libraries are supported.
-- `VK_EXT_swapchain_maintenance1`: Needed for correctness, and fixes performance issues in games that frequently toggle Vsync.
 - `VK_EXT_attachment_feedback_loop_layout`: Needed to avoid artifacts in certain D3D9 games.
 
 **We do not provide first-party support for Android or mobile graphics drivers.**
