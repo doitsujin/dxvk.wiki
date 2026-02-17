@@ -11,7 +11,7 @@ The following Linux drivers are supported:
 | AMD (RADV)     | 25.0             | **25.1**            |
 | Nvidia (prop.) | 550.54.14        | **575.51.02**       |
 | Nvidia (NVK)   | 25.1             | See below           |
-| Intel (ANV)    | 25.0             | **25.1**            |
+| Intel (ANV)    | 25.1             | **25.1**            |
 
 **Note:** NVK is generally supported and expected to work, but performance is still not on par with the proprietary driver in many cases. Please use the latest version available for the best experience.
 
