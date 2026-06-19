@@ -1,6 +1,6 @@
 ## DXVK 3.x
 
-A compatible driver should support **Vulkan 1.4** and fulfill the requirements mentioned in the [Required Vulkan features](https://github.com/doitsujin/dxvk/wiki/Driver-support/#required-vulkan-features) section. **Wine 10.0** or newer is needed for winevulkan support.
+A compatible driver should support **Vulkan 1.4** and fulfill the requirements mentioned in the [Required Vulkan features](https://github.com/doitsujin/dxvk/wiki/Driver-support/#required-vulkan-features) section. **Wine 10.1** or newer is needed for winevulkan support.
 
 In general, please try to keep your graphics drivers up to date as possible, and use at least the latest stable version available for your operating system and your hardware. The table below lists the minimum required versions to run DXVK, as well as versions that provide additional feature support or performance in the **recommended** column. 
 
