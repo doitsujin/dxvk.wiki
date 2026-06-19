@@ -15,6 +15,8 @@ The following Linux drivers are supported:
 
 **Note:** NVK is generally supported and expected to work, but performance is still not on par with the proprietary driver in many cases. Please use the latest version available for the best experience.
 
+**Note:** Despite not advertizing Vulkan 1.4 support as of Mesa 26.1, older AMD GCN cards (Radeon HD 7xxx and some R9 2xx / 3xx cards) will continue to work.
+
 ### Required Vulkan features
 The following extensions are required for correct operation. All drivers listed in the table above support these features.
 - `VK_EXT_depth_clip_enable`
