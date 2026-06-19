@@ -1,4 +1,4 @@
-## DXVK 2.7 and later
+## DXVK 3.x
 
 A compatible driver must support **Vulkan 1.3** and fulfill the requirements mentioned in the [Required Vulkan features](https://github.com/doitsujin/dxvk/wiki/Driver-support/#required-vulkan-features) section. **Wine 10.0** or newer is needed for winevulkan support.
 
@@ -6,12 +6,12 @@ In general, please try to keep your graphics drivers up to date as possible, and
 
 The following Linux drivers are supported:
 
-| Driver         | Required version |
-|----------------|------------------|
-| AMD (RADV)     | 25.0             |
-| Nvidia (prop.) | 575.51.02        |
-| Nvidia (NVK)   | 25.1             |
-| Intel (ANV)    | 25.1             |
+| Driver         | Minimum required version |
+|----------------|--------------------------|
+| AMD (RADV)     | 25.0                     |
+| Nvidia (prop.) | 575.51.02                |
+| Nvidia (NVK)   | 25.1                     |
+| Intel (ANV)    | 25.1                     |
 
 **Note:** NVK is generally supported and expected to work, but performance is still not on par with the proprietary driver in many cases. Please use the latest version available for the best experience.
 
@@ -20,10 +20,11 @@ The following extensions are required for correct operation. All drivers listed 
 - `VK_EXT_depth_clip_enable`
 - `VK_KHR_maintenance5`
 - `VK_KHR_maintenance6`
+- `VK_KHR_loat_store_op_none`
 - `VK_EXT_robustness2`
 - `VK_EXT_transform_feedback`
 
-Drivers **must** expose at least 256 bytes of push constants and support descriptor indexing.
+Drivers **must** expose at least 256 bytes of push constants and support descriptor indexing, as well as 8-bit, 16-bit and 64-bit integer types and the `scalarBlockLayout` feature.
 
 ### Optional Vulkan features
 The following extensions are not required, but can lead to a better gameplay experience.
