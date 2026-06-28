@@ -22,7 +22,7 @@ The following extensions are required for correct operation. All drivers listed 
 - `VK_EXT_depth_clip_enable`
 - `VK_KHR_maintenance5`
 - `VK_KHR_maintenance6`
-- `VK_KHR_loat_store_op_none`
+- `VK_KHR_load_store_op_none`
 - `VK_EXT_robustness2`
 - `VK_EXT_transform_feedback`
 
