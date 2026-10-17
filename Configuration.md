@@ -3,7 +3,7 @@ Some applications may require quirks in order to run or improve performance. Whi
 **Note that overriding the default options is usually not necessary and may cause issues!**
 
 ## Configuration file
-By default, DXVK will try to load `dxvk.conf` from the current working directory, i.e. the directory where the log files will be created. This is usually the same directory where the game exe is located.
+By default, DXVK will try to load `dxvk.conf` from the current working directory at the time the game initializes Direct3D.
 
 In order to change the configuration file path, set the environment variable `DXVK_CONFIG_FILE`, e.g.:
 ```
