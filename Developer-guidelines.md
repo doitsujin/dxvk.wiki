@@ -90,8 +90,8 @@ Note that this page is written for DXVK 2.6 and later. Older versions may behave
 - DXVK will expose native command list support by default, regardless of the GPU vendor. Use the appropriate `D3D11_FEATURE_THREADING` query to determine support rather than making assumptions based on vendor IDs.
 
 ## Swap chains
-- Use [waitable swap chains](https://learn.microsoft.com/en-us/windows/uwp/gaming/reduce-latency-with-dxgi-1-3-swap-chains) in order to control frame pacing. As of DXVK 2.3, this is expected to yield the best results on platforms that properly implement `VK_KHR_present_wait`.
-- Present statistics are implemented, but may behave differently from native DXGI since DXVK has no information about precise VBlank timings.
+- Use [waitable swap chains](https://learn.microsoft.com/en-us/windows/uwp/gaming/reduce-latency-with-dxgi-1-3-swap-chains) in order to control frame pacing. This is expected to yield the best results on platforms that support Vulkan present timing or present wait extensions.
+- DXGI frame statistics may behave differently between environments. Not all platforms support timing feedback.
 
 ## Vendor extensions (NVAPI, AMDAGS, etc)
 While partially supported in Proton, it is recommended to avoid relying on vendor extensions for the following reasons:
