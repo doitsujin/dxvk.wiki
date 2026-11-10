@@ -23,14 +23,17 @@ DXVK supports the following optional features, provided that the Vulkan driver a
 - Double-precision shader instructions
   - This is expressed by the **DoublePrecisionFloatShaderOps** and **ExtendedDoublesShaderInstructions** features in D3D11.
 
+### Features with limited support
+- **Target-independent rasterization**:
+  - `ForceSampleCount` is fully supported when performing UAV rendering, i.e. rendering **without** any bound render targets.
+  - `ForceSampleCount` with bound render targets is only honored if the Vulkan driver supports `VK_NV_framebuffer_mixed_samples`.
+  - Some Vulkan drivers do not support 16x MSAA, despite this being a D3D11.1 requirement.
+
 ### Unsupported features:
 The following core API features are unsupported:
 - **Predication**. Calls to SetPredication are ignored.
   - Support for predicated draws and dispatches may be implemented in the future, other operations will remain unsupported.
   - Prefer using indirect draws or dispatches instead.
-- **Target-independent rasterization**: In case a render target is bound, the ForcedSampleCount parameter of the current rasterizer state will be ignored.
-  - ForcedSampleCount is supported when performing UAV rendering, i.e. rendering **without** any bound render targets.
-  - Most Vulkan drivers do not support 16x MSAA.
 - **Video APIs**. These are generally not supported.
   - There is rudimentary support for `ID3D11VideoContext::VideoProcessorBlt`, and related functionality required for setup.
 
