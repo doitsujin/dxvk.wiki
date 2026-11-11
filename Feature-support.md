@@ -26,8 +26,9 @@ DXVK supports the following optional features, provided that the Vulkan driver a
 ### Features with limited support
 - **Target-independent rasterization**:
   - `ForceSampleCount` is fully supported when performing UAV rendering, i.e. rendering **without** any render targets.
-  - `ForceSampleCount` with bound render targets is only honored if the Vulkan driver supports `VK_NV_framebuffer_mixed_samples`. Otherwise, it will be ignored.
-  - Some Vulkan drivers do not support rasterization with 16 samples, despite this being a D3D11.1 requirement.
+  - `ForceSampleCount == 1` with multisampled render targets requires a driver with support for `VK_EXT_sample_locations`.
+  - `ForceSampleCount > 1` with single-sampled render targets is only honored if the Vulkan driver supports `VK_NV_framebuffer_mixed_samples`. Otherwise, it will be ignored.
+  - Some Vulkan drivers do not support rasterization with 16 samples, despite this being a D3D11.1 requirement. DXVK will fall back to the highest supported sample count, which may be problematic when relying on `SV_Coverage`.
 
 ### Unsupported features:
 The following core API features are unsupported:
